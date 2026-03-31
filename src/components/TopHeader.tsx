@@ -4,11 +4,16 @@ interface TopHeaderProps {
   activePage: string;
   isDarkMode: boolean;
   onToggleTheme: () => void;
+  user?: {
+    name: string;
+    role: string;
+  } | null;
+  onLogout?: () => void;
 }
 
-export default function TopHeader({ activePage, isDarkMode, onToggleTheme }: TopHeaderProps) {
+export default function TopHeader({ activePage, isDarkMode, onToggleTheme, user, onLogout }: TopHeaderProps) {
   const page = pages[activePage];
-  const breadcrumb = page?.breadcrumb || ['Main Menu', 'Overview'];
+  const breadcrumb = page?.breadcrumb || (activePage === 'page-dashboard' ? ['Main Menu', 'My Dashboard'] : ['Main Menu', 'Overview']);
 
   return (
     <header className="top-header h-20 border-b border-border flex items-center justify-between px-8 bg-[rgba(26,26,28,0.8)] backdrop-blur-[10px] z-10 shrink-0">
@@ -24,19 +29,36 @@ export default function TopHeader({ activePage, isDarkMode, onToggleTheme }: Top
         })}
       </div>
       <div className="flex gap-4 items-center">
+        {/* User Greeting (Desktop) */}
+        {user && (
+          <div className="hidden md:flex flex-col items-end mr-4">
+            <span className="text-xs text-text-muted uppercase tracking-wider font-semibold">{user.role}</span>
+            <span className="text-sm text-text-main font-medium">Hello, {user.name.split(' ')[0]}</span>
+          </div>
+        )}
+
         <div
           className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]"
           onClick={onToggleTheme}
+          title="Toggle Theme"
         >
           <i className={`ph ${isDarkMode ? 'ph-moon' : 'ph-sun'}`} />
         </div>
+        
         <div className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]">
           <i className="ph ph-bell" />
           <div className="absolute -top-1 -right-1 bg-danger w-2.5 h-2.5 rounded-full border-2 border-bg-main" />
         </div>
-        <div className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]">
-          <i className="ph ph-gear" />
-        </div>
+
+        {onLogout && (
+          <div 
+            className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-danger hover:border-danger/50"
+            onClick={onLogout}
+            title="Log Out"
+          >
+            <i className="ph ph-sign-out" />
+          </div>
+        )}
       </div>
     </header>
   );
