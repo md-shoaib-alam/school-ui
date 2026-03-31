@@ -1,0 +1,23 @@
+import MetricCard from '../components/MetricCard';
+import ChartPlaceholder from '../components/ChartPlaceholder';
+import PageHeader from '../components/PageHeader';
+import { analyticsMetrics } from '../data/dashboardData';
+
+export default function AnalyticsPage() {
+  return (
+    <>
+      <PageHeader
+        title="School Analytics"
+        subtitle="Visualizing school performance and demographic data."
+      />
+
+      <div className="metrics-grid">
+        {analyticsMetrics.map((metric) => (
+          <MetricCard key={metric.id} data={metric} />
+        ))}
+      </div>
+
+      <ChartPlaceholder title="Advanced Data Visualization" />
+    </>
+  );
+}
