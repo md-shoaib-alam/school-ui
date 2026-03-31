@@ -58,21 +58,7 @@ function App() {
     return (
       <SignInPage 
         onSignIn={handleSignIn}
-        heroImageSrc="https://images.unsplash.com/photo-1523050853063-bd42da23c4a1?q=80&w=2070&auto=format&fit=crop"
-        testimonials={[
-          {
-            avatarSrc: "https://i.pravatar.cc/150?img=32",
-            name: "Dr. James Wilson",
-            handle: "@jwilson_edu",
-            text: "This dashboard has streamlined our entire grading process. Simply revolutionary!"
-          },
-          {
-            avatarSrc: "https://i.pravatar.cc/150?img=44",
-            name: "Sarah Jenkins",
-            handle: "@sjenkins_teach",
-            text: "The student management features are top-notch. Highly recommended for any large institution."
-          }
-        ]}
+        heroImageSrc="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=2160&q=80"
       />
     );
   }
