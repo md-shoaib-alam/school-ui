@@ -66,12 +66,12 @@ export const SignInPage: React.FC<SignInPageProps> = ({
             <h1 className="animate-element animate-delay-100 text-4xl md:text-5xl font-semibold leading-tight">{title}</h1>
             <p className="animate-element animate-delay-200 text-muted-foreground">{description}</p>
 
-            {/* Role Selection Buttons */}
-            <div className="animate-element animate-delay-250 flex gap-3 p-1 rounded-2xl bg-foreground/5 border border-border">
+            {/* Role Selection Buttons (Horizontal Scroll on Mobile) */}
+            <div className="animate-element animate-delay-250 flex sm:grid sm:grid-cols-3 gap-3 p-1 rounded-2xl bg-foreground/5 border border-border overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
               <Button 
                 variant={selectedRole === 'admin' ? 'primary' : 'ghost'}
                 onClick={() => setSelectedRole('admin')}
-                className="flex-1 py-3"
+                className="py-3 px-8 sm:px-4 shrink-0 sm:shrink"
                 leftIcon={<ShieldCheck className="w-4 h-4" />}
               >
                 Admin
@@ -79,7 +79,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
               <Button 
                 variant={selectedRole === 'teacher' ? 'primary' : 'ghost'}
                 onClick={() => setSelectedRole('teacher')}
-                className="flex-1 py-3"
+                className="py-3 px-8 sm:px-4 shrink-0 sm:shrink"
                 leftIcon={<UserCircle className="w-4 h-4" />}
               >
                 Teacher
@@ -87,13 +87,12 @@ export const SignInPage: React.FC<SignInPageProps> = ({
               <Button 
                 variant={selectedRole === 'student' ? 'primary' : 'ghost'}
                 onClick={() => setSelectedRole('student')}
-                className="flex-1 py-3"
+                className="py-3 px-8 sm:px-4 shrink-0 sm:shrink"
                 leftIcon={<GraduationCap className="w-4 h-4" />}
               >
                 Student
               </Button>
             </div>
-
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="animate-element animate-delay-300">
                 <Input 

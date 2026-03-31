@@ -14,9 +14,11 @@ interface SidebarProps {
     avatar?: string;
     role: string;
   };
+  isMobileOpen: boolean;
+  onClose: () => void;
 }
 
-export default function Sidebar({ activePage, onNavigate, user }: SidebarProps) {
+export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, onClose }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>('dashboard');
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
@@ -45,17 +47,20 @@ export default function Sidebar({ activePage, onNavigate, user }: SidebarProps) 
       setOpenMenuId((prev) => (prev === item.id ? null : item.id));
     } else if (item.targetPage) {
       onNavigate(item.targetPage);
+      if (window.innerWidth < 1024) onClose();
     }
   }
 
   function handleSubItemClick(sub: SubMenuItem, e: React.MouseEvent) {
     e.stopPropagation();
     onNavigate(sub.targetPage);
+    if (window.innerWidth < 1024) onClose();
   }
 
   function handleDropdownItemClick(targetPage: string) {
     onNavigate(targetPage);
     setShowProfileDropdown(false);
+    if (window.innerWidth < 1024) onClose();
   }
 
   function isNavItemActive(item: NavItem): boolean {
@@ -79,25 +84,38 @@ export default function Sidebar({ activePage, onNavigate, user }: SidebarProps) 
   );
 
   return (
-    <aside
-      className={`bg-bg-sidebar rounded-[24px] flex flex-col py-6 px-4 relative shadow-[0_10px_30px_rgba(0,0,0,0.5)] shrink-0 z-50 transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'}`}
-      id="sidebar"
-    >
-      {/* Toggle */}
-      <div
-        className="bg-bg-hover border border-border text-text-muted w-7 h-7 rounded-full flex items-center justify-center cursor-pointer absolute -right-3.5 top-[34px] text-sm transition-all duration-200 z-[100] hover:bg-[#444] hover:text-white"
-        onClick={() => setCollapsed(!collapsed)}
+    <>
+      {/* Mobile Overlay */}
+      {isMobileOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-[4px] z-[999] lg:hidden animate-fade-in"
+          onClick={onClose}
+        />
+      )}
+      
+      <aside
+        className={`bg-bg-sidebar lg:rounded-[24px] flex flex-col py-6 px-4 fixed lg:relative inset-y-0 left-0 shadow-[0_10px_30px_rgba(0,0,0,0.5)] shrink-0 z-[1000] transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'} ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        id="sidebar"
       >
+        {/* Toggle (Desktop Only) */}
+        <div
+          className="hidden lg:flex bg-bg-hover border border-border text-text-muted w-7 h-7 rounded-full items-center justify-center cursor-pointer absolute -right-3.5 top-[34px] text-sm transition-all duration-200 z-[100] hover:bg-[#444] hover:text-white"
+          onClick={() => setCollapsed(!collapsed)}
+        >
         <i className={`ph-bold ph-caret-left transition-transform duration-300 ${c ? 'rotate-180' : ''}`} />
       </div>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8 px-2">
-        <div className="text-text-main text-2xl flex items-center gap-3 font-bold tracking-tight">
-          <i className="ph-fill ph-graduation-cap text-accent text-[32px] drop-shadow-[0_0_8px_var(--color-accent-glow)]" />
-          {!c && <span>EduAdmin</span>}
+        <div className="flex items-center justify-between mb-8 px-2">
+          <div className="text-text-main text-2xl flex items-center gap-3 font-bold tracking-tight">
+            <i className="ph-fill ph-graduation-cap text-accent text-[32px] drop-shadow-[0_0_8px_var(--color-accent-glow)]" />
+            {( (!c) || isMobileOpen ) && <span>EduAdmin</span>}
+          </div>
+          {/* Mobile Close Button */}
+          <div className="lg:hidden text-text-muted cursor-pointer hover:text-white transition-colors" onClick={onClose}>
+            <i className="ph-bold ph-x text-xl" />
+          </div>
         </div>
-      </div>
 
       {/* Search */}
       <div className="mb-6 px-1">
@@ -266,5 +284,6 @@ export default function Sidebar({ activePage, onNavigate, user }: SidebarProps) 
         </div>
       </div>
     </aside>
+    </>
   );
 }

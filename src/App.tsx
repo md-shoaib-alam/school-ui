@@ -51,6 +51,7 @@ function App() {
   const [activePage, setActivePage] = useState('page-overview');
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [authView, setAuthView] = useState<'signin' | 'reset'>('signin');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     document.body.classList.toggle('light-mode', !isDarkMode);
@@ -161,29 +162,30 @@ function App() {
   }
 
   return (
-    <>
+    <div className="flex h-screen bg-bg-main overflow-hidden p-0 lg:p-4 gap-0 lg:gap-4 font-sans text-text-main antialiased selection:bg-accent/30">
       <Sidebar 
         activePage={activePage} 
         onNavigate={setActivePage} 
         user={user} 
+        isMobileOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
-      <main className="flex-1 bg-bg-main rounded-3xl flex flex-col overflow-hidden border border-border relative">
+      <main className="flex-1 bg-bg-main lg:rounded-3xl flex flex-col overflow-hidden lg:border border-border relative">
         <TopHeader
           activePage={activePage}
           isDarkMode={isDarkMode}
           onToggleTheme={() => setIsDarkMode((p) => !p)}
           user={user}
           onLogout={handleLogout}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
         />
-        <div className="flex-1 overflow-y-auto p-8 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-[#333] [&::-webkit-scrollbar-thumb]:rounded relative">
-          
-
+        <div className="flex-1 overflow-y-auto p-4 lg:p-8 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-[#333] [&::-webkit-scrollbar-thumb]:rounded relative">
           <section className="animate-fade-in" key={activePage}>
             {renderPage()}
           </section>
         </div>
       </main>
-    </>
+    </div>
   );
 }
 

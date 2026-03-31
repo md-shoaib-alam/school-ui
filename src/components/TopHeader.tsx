@@ -9,24 +9,35 @@ interface TopHeaderProps {
     role: string;
   } | null;
   onLogout?: () => void;
+  onOpenSidebar: () => void;
 }
 
-export default function TopHeader({ activePage, isDarkMode, onToggleTheme, user, onLogout }: TopHeaderProps) {
+export default function TopHeader({ activePage, isDarkMode, onToggleTheme, user, onLogout, onOpenSidebar }: TopHeaderProps) {
   const page = pages[activePage];
   const breadcrumb = page?.breadcrumb || (activePage === 'page-dashboard' ? ['Main Menu', 'My Dashboard'] : ['Main Menu', 'Overview']);
 
   return (
-    <header className="top-header h-20 border-b border-border flex items-center justify-between px-8 bg-[rgba(26,26,28,0.8)] backdrop-blur-[10px] z-10 shrink-0">
-      <div className="text-sm text-text-muted">
-        {breadcrumb.map((crumb, i) => {
-          const isLast = i === breadcrumb.length - 1;
-          return (
-            <span key={i}>
-              {i > 0 && <span className="mx-2 text-[#444]">/</span>}
-              {isLast ? <strong className="text-text-main font-medium">{crumb}</strong> : crumb}
-            </span>
-          );
-        })}
+    <header className="top-header h-20 border-b border-border flex items-center justify-between px-6 lg:px-8 bg-[rgba(26,26,28,0.8)] backdrop-blur-[10px] z-10 shrink-0">
+      <div className="flex items-center gap-4">
+        {/* Mobile Toggle */}
+        <div 
+          className="lg:hidden text-text-muted cursor-pointer p-2 hover:text-white transition-colors"
+          onClick={onOpenSidebar}
+        >
+          <i className="ph-bold ph-list text-2xl" />
+        </div>
+        
+        <div className="text-sm text-text-muted hidden sm:block">
+          {breadcrumb.map((crumb, i) => {
+            const isLast = i === breadcrumb.length - 1;
+            return (
+              <span key={i}>
+                {i > 0 && <span className="mx-2 text-[#444]">/</span>}
+                {isLast ? <strong className="text-text-main font-medium">{crumb}</strong> : crumb}
+              </span>
+            );
+          })}
+        </div>
       </div>
       <div className="flex gap-4 items-center">
         {/* User Greeting (Desktop) */}
