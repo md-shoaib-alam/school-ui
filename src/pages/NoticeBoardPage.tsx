@@ -11,7 +11,7 @@ export default function NoticeBoardPage() {
         action={{ label: 'Post Announcement', icon: 'ph-megaphone-simple' }}
       />
 
-      <div className="notice-list">
+      <div className="flex flex-col gap-4">
         {notices.map((notice) => (
           <NoticeCard key={notice.id} notice={notice} />
         ))}

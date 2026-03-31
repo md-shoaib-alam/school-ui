@@ -1,3 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import './styles/dashboard.css';
+
+/* Light mode needs CSS override since body.light-mode is a dynamic class */
+body.light-mode {
+  --color-bg-outer: #f3f4f6;
+  --color-bg-sidebar: #ffffff;
+  --color-bg-main: #f9fafb;
+  --color-bg-card: #ffffff;
+  --color-bg-hover: #f3f4f6;
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent-glow: rgba(99, 102, 241, 0.1);
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .top-header { background: rgba(249, 250, 251, 0.8); }

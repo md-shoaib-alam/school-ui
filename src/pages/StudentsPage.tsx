@@ -9,8 +9,8 @@ const columns = [
     key: 'name',
     header: 'Name',
     render: (s: StudentRecord) => (
-      <div className="student-cell">
-        <img src={s.avatar} alt={s.name} />
+      <div className="flex items-center gap-3">
+        <img src={s.avatar} alt={s.name} className="w-8 rounded-lg" />
         {s.name}
       </div>
     ),
@@ -28,9 +28,18 @@ const columns = [
   {
     key: 'status',
     header: 'Status',
-    render: (s: StudentRecord) => (
-      <span className={`status-badge ${s.status.toLowerCase()}`}>{s.status}</span>
-    ),
+    render: (s: StudentRecord) => {
+      const statusColors: Record<string, string> = {
+        active: 'bg-[rgba(6,214,160,0.1)] text-success',
+        pending: 'bg-[rgba(245,158,11,0.1)] text-[#f59e0b]',
+        overdue: 'bg-[rgba(239,71,111,0.1)] text-danger',
+      };
+      return (
+        <span className={`py-1 px-2 rounded-md text-xs ${statusColors[s.status.toLowerCase()] || ''}`}>
+          {s.status}
+        </span>
+      );
+    },
   },
 ];
 
@@ -43,14 +52,14 @@ export default function StudentsPage() {
         action={{ label: 'Add Student', icon: 'ph-user-plus' }}
       />
 
-      <div className="metrics-grid">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
         {studentMetrics.map((metric) => (
           <MetricCard key={metric.id} data={metric} />
         ))}
       </div>
 
-      <div className="card chart-card" style={{ minHeight: 400 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 500, marginBottom: 16 }}>
+      <div className="bg-bg-card border border-border rounded-2xl p-6 col-span-full flex flex-col min-h-[400px]">
+        <h3 className="text-base font-medium mb-4">
           Recent Admissions
         </h3>
         <DataTable

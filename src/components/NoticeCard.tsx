@@ -6,17 +6,17 @@ interface NoticeCardProps {
 
 export default function NoticeCard({ notice }: NoticeCardProps) {
   return (
-    <div className="card notice-card">
+    <div className="bg-bg-card border border-border rounded-2xl p-6 flex gap-5 items-start">
       <div
-        className="notice-icon"
+        className="p-3 rounded-xl text-2xl shrink-0"
         style={{ background: notice.iconBg, color: notice.iconColor }}
       >
         <i className={`ph ${notice.icon}`} />
       </div>
       <div>
-        <h4 className="notice-title">{notice.title}</h4>
-        <p className="notice-description">{notice.description}</p>
-        <span className="notice-meta">
+        <h4 className="mb-1">{notice.title}</h4>
+        <p className="text-text-muted text-sm mb-2">{notice.description}</p>
+        <span className="text-xs text-[#555]">
           Posted by {notice.postedBy} • {notice.timeAgo}
         </span>
       </div>

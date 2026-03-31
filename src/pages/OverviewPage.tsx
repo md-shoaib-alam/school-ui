@@ -12,7 +12,7 @@ export default function OverviewPage() {
         action={{ label: 'New Report', icon: 'ph-plus' }}
       />
 
-      <div className="metrics-grid">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
         {overviewMetrics.map((metric) => (
           <MetricCard key={metric.id} data={metric} />
         ))}

@@ -16,49 +16,51 @@ export default function SettingsPage() {
         subtitle="Configure institutional branding and global preferences."
       />
 
-      <div className="card">
-        <h3 style={{ fontSize: 16, fontWeight: 500, marginBottom: 20 }}>
+      <div className="bg-bg-card border border-border rounded-2xl p-6">
+        <h3 className="text-base font-medium mb-5">
           Institution Identity
         </h3>
 
-        <div className="settings-grid">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
           <div>
-            <div className="form-group">
-              <label className="form-label">School Name</label>
+            <div className="mb-5">
+              <label className="block text-[13px] text-text-muted mb-2">School Name</label>
               <input
                 type="text"
-                className="form-input"
+                className="w-full p-3 bg-bg-outer border border-border rounded-[10px] text-text-main text-sm outline-none transition-colors duration-200 focus:border-accent"
                 value={settings.schoolName}
                 onChange={(e) => update('schoolName', e.target.value)}
               />
             </div>
-            <div className="form-group">
-              <label className="form-label">Contact Number</label>
+            <div className="mb-5">
+              <label className="block text-[13px] text-text-muted mb-2">Contact Number</label>
               <input
                 type="text"
-                className="form-input"
+                className="w-full p-3 bg-bg-outer border border-border rounded-[10px] text-text-main text-sm outline-none transition-colors duration-200 focus:border-accent"
                 value={settings.contactNumber}
                 onChange={(e) => update('contactNumber', e.target.value)}
               />
             </div>
           </div>
           <div>
-            <div className="form-group">
-              <label className="form-label">Portal URL</label>
-              <div className="form-input-group">
+            <div className="mb-5">
+              <label className="block text-[13px] text-text-muted mb-2">Portal URL</label>
+              <div className="flex">
                 <input
                   type="text"
-                  className="form-input"
+                  className="flex-1 p-3 bg-bg-outer border border-border rounded-l-[10px] rounded-r-none text-text-main text-sm outline-none transition-colors duration-200 focus:border-accent"
                   value={settings.portalUrl}
                   onChange={(e) => update('portalUrl', e.target.value)}
                 />
-                <span className="input-suffix">{settings.portalSuffix}</span>
+                <span className="bg-border flex items-center px-4 rounded-r-[10px] text-[13px] text-text-muted">
+                  {settings.portalSuffix}
+                </span>
               </div>
             </div>
-            <div className="form-group">
-              <label className="form-label">Timezone</label>
+            <div className="mb-5">
+              <label className="block text-[13px] text-text-muted mb-2">Timezone</label>
               <select
-                className="form-select"
+                className="w-full p-3 bg-bg-outer border border-border rounded-[10px] text-text-main text-sm outline-none"
                 value={settings.selectedTimezone}
                 onChange={(e) => update('selectedTimezone', e.target.value)}
               >

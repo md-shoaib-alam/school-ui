@@ -11,7 +11,7 @@ export default function AnalyticsPage() {
         subtitle="Visualizing school performance and demographic data."
       />
 
-      <div className="metrics-grid">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
         {analyticsMetrics.map((metric) => (
           <MetricCard key={metric.id} data={metric} />
         ))}
