@@ -13,8 +13,8 @@ import GenericPage from './pages/GenericPage';
 import StudentDashboard from './pages/StudentDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import { pages, currentUser as defaultAdmin } from './data/dashboardData';
-import { SignInPage } from './components/ui/sign-in';
-import type { UserRole } from './components/ui/sign-in';
+import { SignInPage, type UserRole } from './components/auth/sign-in';
+import { ResetPasswordPage } from './components/auth/reset-password';
 
 interface User {
   email: string;
@@ -27,6 +27,7 @@ function App() {
   const [activePage, setActivePage] = useState('page-overview');
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [isEmptyState, setIsEmptyState] = useState(false);
+  const [authView, setAuthView] = useState<'signin' | 'reset'>('signin');
 
   useEffect(() => {
     document.body.classList.toggle('light-mode', !isDarkMode);
@@ -52,13 +53,19 @@ function App() {
   const handleLogout = () => {
     setUser(null);
     setActivePage('page-overview');
+    setAuthView('signin');
   };
 
   if (!user) {
-    return (
+    return authView === 'signin' ? (
       <SignInPage 
         onSignIn={handleSignIn}
+        onResetPassword={() => setAuthView('reset')}
         heroImageSrc="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=2160&q=80"
+      />
+    ) : (
+      <ResetPasswordPage 
+        onBackToSignIn={() => setAuthView('signin')}
       />
     );
   }
