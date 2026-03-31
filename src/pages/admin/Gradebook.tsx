@@ -1,6 +1,7 @@
 import MetricCard from '../../components/MetricCard';
 import PageHeader from '../../components/PageHeader';
-import { gradebookMetrics } from '../../data/dashboardData';
+import { gradebookMetrics } from '../../data/adminData';
+import type { MetricCard as MetricCardType } from '../../data/types';
 
 export default function GradebookPage() {
   return (
@@ -11,7 +12,7 @@ export default function GradebookPage() {
       />
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
-        {gradebookMetrics.map((metric) => (
+        {gradebookMetrics.map((metric: MetricCardType) => (
           <MetricCard key={metric.id} data={metric} />
         ))}
       </div>

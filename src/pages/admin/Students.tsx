@@ -1,8 +1,8 @@
 import MetricCard from '../../components/MetricCard';
 import DataTable from '../../components/DataTable';
 import PageHeader from '../../components/PageHeader';
-import { studentMetrics, recentStudents } from '../../data/dashboardData';
-import type { StudentRecord } from '../../data/dashboardData';
+import { studentMetrics, recentStudents } from '../../data/adminData';
+import type { StudentRecord, MetricCard as MetricCardType } from '../../data/types';
 
 const columns = [
   {
@@ -53,7 +53,7 @@ export default function StudentsPage() {
       />
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
-        {studentMetrics.map((metric) => (
+        {studentMetrics.map((metric: MetricCardType) => (
           <MetricCard key={metric.id} data={metric} />
         ))}
       </div>

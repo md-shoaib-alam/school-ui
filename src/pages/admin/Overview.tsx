@@ -1,7 +1,8 @@
 import MetricCard from '../../components/MetricCard';
 import ChartPlaceholder from '../../components/ChartPlaceholder';
 import PageHeader from '../../components/PageHeader';
-import { overviewMetrics } from '../../data/dashboardData';
+import { adminMetrics } from '../../data/adminData';
+import type { MetricCard as MetricCardType } from '../../data/types';
 
 export default function OverviewPage() {
   return (
@@ -13,7 +14,7 @@ export default function OverviewPage() {
       />
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">
-        {overviewMetrics.map((metric) => (
+        {adminMetrics.map((metric: MetricCardType) => (
           <MetricCard key={metric.id} data={metric} />
         ))}
       </div>

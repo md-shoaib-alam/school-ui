@@ -14,6 +14,7 @@ import Students from './pages/admin/Students';
 import Gradebook from './pages/admin/Gradebook';
 import Notices from './pages/admin/Notices';
 import Subscription from './pages/admin/Subscription';
+import Finance from './pages/admin/Finance';
 
 // Shared Pages
 import Profile from './pages/shared/Profile';
@@ -24,7 +25,20 @@ import Generic from './pages/shared/Generic';
 import StudentDashboard from './pages/student/Dashboard';
 import TeacherDashboard from './pages/teacher/Dashboard';
 
-import { pages, currentUser as defaultAdmin } from './data/dashboardData';
+// Teacher Specific Pages
+import TeacherCurriculum from './pages/teacher/Curriculum';
+import TeacherTimetable from './pages/teacher/Timetable';
+import TeacherExams from './pages/teacher/Exams';
+import TeacherGradebook from './pages/teacher/Gradebook';
+
+// Student Specific Pages
+import StudentCurriculum from './pages/student/Curriculum';
+import StudentTimetable from './pages/student/Timetable';
+import StudentExams from './pages/student/Exams';
+import StudentGradebook from './pages/student/Gradebook';
+
+import { pages } from './data/dashboardData';
+import { adminUser as defaultAdmin } from './data/adminData';
 
 interface User {
   email: string;
@@ -36,7 +50,6 @@ function App() {
   const [user, setUser] = useState<User | null>(null);
   const [activePage, setActivePage] = useState('page-overview');
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [isEmptyState, setIsEmptyState] = useState(false);
   const [authView, setAuthView] = useState<'signin' | 'reset'>('signin');
 
   useEffect(() => {
@@ -89,10 +102,10 @@ function App() {
     // Check for empty data state if specifically on dashboard
     if (currentRequestedPage === 'page-dashboard') {
       if (user?.role === 'student') {
-        return <StudentDashboard isEmpty={isEmptyState} />;
+        return <StudentDashboard />;
       }
       if (user?.role === 'teacher') {
-        return <TeacherDashboard isEmpty={isEmptyState} />;
+        return <TeacherDashboard />;
       }
     }
 
@@ -100,7 +113,27 @@ function App() {
       case 'page-overview': return <Overview />;
       case 'page-analytics': return <Analytics />;
       case 'page-students': return <Students />;
-      case 'page-gradebook': return <Gradebook />;
+      case 'page-gradebook': {
+        if (user?.role === 'teacher') return <TeacherGradebook />;
+        if (user?.role === 'student') return <StudentGradebook />;
+        return <Gradebook />;
+      }
+      case 'page-curriculum': {
+        if (user?.role === 'teacher') return <TeacherCurriculum />;
+        if (user?.role === 'student') return <StudentCurriculum />;
+        return <Generic title="Curriculum" subtitle="Institutional View" placeholder="Curriculum Placeholder" />;
+      }
+      case 'page-timetable': {
+        if (user?.role === 'teacher') return <TeacherTimetable />;
+        if (user?.role === 'student') return <StudentTimetable />;
+        return <Generic title="Timetable" subtitle="Institutional View" placeholder="Timetable Placeholder" />;
+      }
+      case 'page-exams': {
+        if (user?.role === 'teacher') return <TeacherExams />;
+        if (user?.role === 'student') return <StudentExams />;
+        return <Generic title="Exams" subtitle="Institutional View" placeholder="Exams Placeholder" />;
+      }
+      case 'page-finance': return <Finance />;
       case 'page-notice': return <Notices />;
       case 'page-subscription': return <Subscription />;
       case 'page-profile': return <Profile />;
@@ -132,7 +165,7 @@ function App() {
       <Sidebar 
         activePage={activePage} 
         onNavigate={setActivePage} 
-        userRole={user.role} 
+        user={user} 
       />
       <main className="flex-1 bg-bg-main rounded-3xl flex flex-col overflow-hidden border border-border relative">
         <TopHeader
@@ -144,18 +177,8 @@ function App() {
         />
         <div className="flex-1 overflow-y-auto p-8 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-[#333] [&::-webkit-scrollbar-thumb]:rounded relative">
           
-          {/* Toggle for Mocking Empty Data State (For demonstration) */}
-          <div className="absolute top-4 right-8 z-10 flex items-center gap-2 bg-card/50 backdrop-blur p-2 rounded-lg border border-border">
-             <span className="text-xs text-muted-foreground">Mock Empty Data</span>
-             <input 
-                type="checkbox" 
-                checked={isEmptyState} 
-                onChange={(e) => setIsEmptyState(e.target.checked)} 
-                className="w-4 h-4 cursor-pointer"
-             />
-          </div>
 
-          <section className="animate-fade-in" key={activePage + isEmptyState}>
+          <section className="animate-fade-in" key={activePage}>
             {renderPage()}
           </section>
         </div>

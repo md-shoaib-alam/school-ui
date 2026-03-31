@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PageHeader from '../../components/PageHeader';
-import { schoolSettings } from '../../data/dashboardData';
+import { schoolSettings } from '../../data/adminData';
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState(schoolSettings);

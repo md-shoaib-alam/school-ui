@@ -1,4 +1,4 @@
-import type { MetricCard as MetricCardType } from '../data/dashboardData';
+import type { MetricCard as MetricCardType } from '../data/types';
 
 interface MetricCardProps {
   data: MetricCardType;

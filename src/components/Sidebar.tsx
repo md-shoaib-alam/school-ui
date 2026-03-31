@@ -2,17 +2,21 @@ import { useState, useEffect, useRef } from 'react';
 import {
   navigationSections,
   profileDropdownItems,
-  currentUser,
 } from '../data/dashboardData';
-import type { NavItem, SubMenuItem } from '../data/dashboardData';
+import { adminUser as currentUser } from '../data/adminData';
+import type { NavItem, SubMenuItem } from '../data/types';
 
 interface SidebarProps {
   activePage: string;
   onNavigate: (pageId: string) => void;
-  userRole?: 'admin' | 'teacher' | 'student';
+  user: {
+    name: string;
+    avatar?: string;
+    role: string;
+  };
 }
 
-export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: SidebarProps) {
+export default function Sidebar({ activePage, onNavigate, user }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>('dashboard');
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
@@ -59,59 +63,24 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
     return item.subItems?.some((sub) => sub.targetPage === activePage) ?? false;
   }
 
-  // Perspective mapping for different roles
-  const perspectives = {
-    admin: { section: 'Administration', community: 'Communications', home: 'Overview' },
-    teacher: { section: 'Teaching Console', community: 'Communications', home: 'Faculty Hub' },
-    student: { section: 'My Learning', community: 'Community Hub', home: 'My Dashboard' }
-  };
-
-  const p = perspectives[userRole];
-
-  // Filter sections and items based on role NO SIMPLIFICATION
-  const filteredSections = navigationSections.map((section) => {
-    // Determine new title based on role perspective
-    const title = section.title === 'Administration' ? p.section : 
-                 section.title === 'Communications' ? p.community : section.title;
-
-    return {
-      ...section,
-      title,
-      items: section.items.filter((item) => {
-        if (userRole === 'admin') return true;
-        // Limit sections for non-admins
-        return ['dashboard', 'academics', 'notice', 'messages'].includes(item.id);
-      }).map(item => {
-        // Further filter subitems if necessary for specific roles
-        if (userRole === 'student' && item.id === 'academics') {
-          return {
-            ...item,
-            subItems: item.subItems?.filter(s => ['page-curriculum', 'page-timetable', 'page-gradebook'].includes(s.targetPage))
-          };
-        }
-        if (userRole === 'teacher' && item.id === 'academics') {
-          return {
-            ...item,
-            subItems: item.subItems?.filter(s => ['page-timetable', 'page-exams', 'page-gradebook'].includes(s.targetPage))
-          };
-        }
-        return item;
-      })
-    };
-  }).filter(s => s.items.length > 0);
-
-  // Filter profile menu items based on role
-  const filteredProfileItems = profileDropdownItems.filter(item => {
-    if (userRole === 'admin') return true;
-    // Non-admins only see profile settings
-    return item.targetPage === 'page-profile';
-  });
-
   const c = collapsed; // shorthand
+
+  // Filter sections and items by user role
+  const filteredSections = navigationSections.filter(section => 
+    !section.allowedRoles || section.allowedRoles.includes(user.role)
+  ).map(section => ({
+    ...section,
+    items: section.items.filter(item => !item.allowedRoles || item.allowedRoles.includes(user.role))
+  })).filter(section => section.items.length > 0);
+
+  // Filter profile items by user role
+  const filteredProfileItems = profileDropdownItems.filter(item => 
+    !item.allowedRoles || item.allowedRoles.includes(user.role)
+  );
 
   return (
     <aside
-      className={`bg-bg-sidebar rounded-3xl flex flex-col py-6 px-4 relative shadow-[0_10px_30px_rgba(0,0,0,0.5)] shrink-0 z-50 transition-[width] duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'}`}
+      className={`bg-bg-sidebar rounded-[24px] flex flex-col py-6 px-4 relative shadow-[0_10px_30px_rgba(0,0,0,0.5)] shrink-0 z-50 transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'}`}
       id="sidebar"
     >
       {/* Toggle */}
@@ -132,8 +101,8 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
 
       {/* Search */}
       <div className="mb-6 px-1">
-        <div className={`bg-bg-sidebar border rounded-xl flex items-center gap-3 transition-all duration-200 ${c ? 'p-3 justify-center border-transparent bg-transparent' : 'py-2.5 px-3.5 border-border hover:border-[#555] focus-within:border-[#555]'}`}>
-          <i className="ph ph-magnifying-glass text-lg" />
+        <div className={`bg-bg-sidebar border rounded-xl flex items-center gap-3 transition-all duration-200 ${c ? 'p-3 justify-center border-transparent bg-transparent shadow-none' : 'py-2.5 px-3.5 border-border hover:border-[#555] focus-within:border-[#555] bg-bg-sidebar shadow-inner'}`}>
+          <i className="ph ph-magnifying-glass text-lg text-text-muted" />
           {!c && (
             <>
               <input
@@ -141,7 +110,7 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
                 placeholder="Search..."
                 className="bg-transparent border-none text-text-main outline-none w-full text-sm placeholder:text-text-muted"
               />
-              <div className="bg-bg-card py-1 px-1.5 rounded-md text-[11px] flex gap-1 text-text-muted">
+              <div className="bg-bg-card py-1 px-1.5 rounded-md text-[11px] flex gap-1 text-text-muted shrink-0">
                 <i className="ph ph-command" /> S
               </div>
             </>
@@ -150,26 +119,13 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
       </div>
 
       {/* Navigation */}
-      <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-0">
-        {/* Role Specific Home Link */}
-        {userRole !== 'admin' && (
-          <div className="mb-6">
-            <div
-              className={`flex items-center rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer hover:bg-white/[0.03] ${activePage === 'page-dashboard' ? 'bg-bg-card text-text-main' : 'text-text-muted'
-                } ${c ? 'justify-center p-3.5' : 'gap-3.5 py-3 px-4'}`}
-              onClick={() => onNavigate('page-dashboard')}
-            >
-              <i className="ph ph-house text-xl" />
-              {!c && <span>{p.home}</span>}
-            </div>
+      {filteredSections.map((section) => (
+        <div className="mb-6 shrink-0" key={section.title}>
+          <div className={`text-[10px] uppercase tracking-wider text-[#666] mb-3 flex items-center ${c ? 'justify-center px-0' : 'justify-between px-4'}`}>
+            <span className={`transition-all duration-300 ${c ? 'text-[8px] whitespace-nowrap' : ''}`}>
+              {section.title}
+            </span>
           </div>
-        )}
-
-        {filteredSections.map((section) => (
-          <div className="mb-6 shrink-0" key={section.title}>
-            <div className={`text-[10px] uppercase tracking-wider text-[#666] mb-3 flex items-center ${c ? 'justify-center text-[9px] px-0' : 'justify-between px-4'}`}>
-              <span>{section.title}</span>
-            </div>
             <ul className="list-none">
               {section.items.map((item) => {
                 const hasSubmenu = !!item.subItems;
@@ -185,12 +141,13 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
                     onMouseLeave={() => c && setHoveredNavId(null)}
                   >
                     <div
-                      className={`flex items-center rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer active:scale-[0.98] active:bg-white/5 hover:text-text-main hover:bg-white/[0.03] ${c ? 'justify-center p-3.5' : 'gap-3.5 py-3 px-4 justify-between'
-                        } ${isActive ? 'bg-bg-card text-text-main' : 'text-text-muted'}`}
+                      className={`flex items-center rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer active:scale-[0.98] active:bg-white/5 hover:text-text-main hover:bg-white/[0.03] ${
+                        c ? 'justify-center p-3.5' : 'gap-3.5 py-3 px-4 justify-between'
+                      } ${isActive ? 'bg-bg-card text-text-main font-semibold border border-white/5 shadow-sm' : 'text-text-muted'}`}
                       onClick={() => handleMenuClick(item)}
                     >
                       <div className={`flex items-center ${c ? 'gap-0' : 'gap-3.5'}`}>
-                        <i className={`ph ${item.icon} text-xl`} />
+                        <i className={`ph ${item.icon} text-[20px]`} />
                         {!c && <span>{item.label}</span>}
                       </div>
                       {hasSubmenu && !c && (
@@ -208,10 +165,11 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
                           {item.subItems!.map((sub) => (
                             <li className="relative mb-0.5" key={sub.targetPage}>
                               <a
-                                className={`block relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-white hover:bg-white/[0.02] ${sub.targetPage === activePage
+                                className={`block relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-white hover:bg-white/[0.02] ${
+                                  sub.targetPage === activePage
                                     ? 'bg-white/5 text-text-main border border-border'
                                     : 'text-text-muted'
-                                  }`}
+                                }`}
                                 onClick={(e) => handleSubItemClick(sub, e)}
                               >
                                 <span className="relative z-[1]">{sub.label}</span>
@@ -224,21 +182,24 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
 
                     {/* Collapsed floating submenu */}
                     {hasSubmenu && c && isHovered && (
-                      <div className="absolute left-[calc(100%+8px)] top-0 bg-bg-sidebar border border-border rounded-2xl p-2 min-w-[200px] shadow-[0_10px_40px_var(--color-shadow)] z-[100] animate-slide-in after:content-[''] after:absolute after:-left-[15px] after:top-0 after:w-[15px] after:h-full after:bg-transparent">
+                      <div className="absolute left-full ml-3 top-0 bg-bg-sidebar border border-border rounded-2xl p-2 min-w-[180px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] z-[1000] animate-slide-in after:content-[''] after:absolute after:-left-5 after:top-0 after:w-5 after:h-full after:bg-transparent">
                         <ul className="list-none flex flex-col gap-0.5">
-                          {item.subItems!.map((sub) => (
-                            <li key={sub.targetPage}>
-                              <a
-                                className={`block py-2.5 px-4 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer hover:text-white hover:bg-white/[0.02] ${sub.targetPage === activePage
-                                    ? 'bg-white/5 text-text-main border border-border'
-                                    : 'text-text-muted'
-                                  }`}
-                                onClick={(e) => handleSubItemClick(sub, e)}
-                              >
-                                {sub.label}
-                              </a>
-                            </li>
-                          ))}
+                          {item.subItems!.map((sub) => {
+                            const isSubActive = sub.targetPage === activePage;
+                            return (
+                                <li key={sub.targetPage}>
+                                  <a
+                                    className={`block py-2.5 px-4 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer ${isSubActive
+                                        ? 'bg-white/10 text-white'
+                                        : 'text-text-muted hover:text-white hover:bg-white/[0.02]'
+                                      }`}
+                                    onClick={(e) => handleSubItemClick(sub, e)}
+                                  >
+                                    {sub.label}
+                                  </a>
+                                </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     )}
@@ -248,15 +209,15 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
             </ul>
           </div>
         ))}
-      </div>
 
       {/* Footer / User Profile */}
-      <div className="mt-auto relative">
+      <div className="mt-auto relative shrink-0">
         {/* Profile Dropdown */}
         <div
           ref={dropdownRef}
-          className={`absolute left-0 bg-bg-sidebar border border-border rounded-2xl p-2 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] flex-col gap-1 z-[100] animate-slide-up ${showProfileDropdown ? 'flex' : 'hidden'
-            } ${c ? 'w-[200px] left-full bottom-0 ml-3' : 'w-full bottom-[calc(100%+8px)]'}`}
+          className={`absolute left-0 bg-bg-sidebar border border-border rounded-2xl p-2 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] flex-col gap-1 z-[100] animate-slide-up ${
+            showProfileDropdown ? 'flex' : 'hidden'
+          } ${c ? 'w-[200px] left-full bottom-0 ml-3 shadow-[0_10px_40px_rgba(0,0,0,0.5)]' : 'w-full bottom-[calc(100%+8px)]'}`}
           onClick={(e) => e.stopPropagation()}
         >
           {filteredProfileItems.map((item) => (
@@ -278,26 +239,26 @@ export default function Sidebar({ activePage, onNavigate, userRole = 'admin' }: 
 
         {/* Profile Button */}
         <div
-          className={`bg-transparent border border-transparent rounded-2xl flex items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-bg-card hover:border-border ${c ? 'justify-center py-2.5 px-0' : 'p-2.5'}`}
+          className={`bg-transparent border border-transparent rounded-[20px] flex items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-bg-card hover:border-border ${c ? 'justify-center py-2.5 px-0' : 'p-2.5'}`}
           ref={profileBtnRef}
           onClick={(e) => {
             e.stopPropagation();
             setShowProfileDropdown(!showProfileDropdown);
           }}
         >
-          <div className="relative">
+          <div className="relative shrink-0">
             <img
-              src={currentUser.avatar}
-              alt={currentUser.name}
+              src={user.avatar || currentUser.avatar}
+              alt={user.name}
               className="w-11 h-11 rounded-[14px] object-cover bg-white border-2 border-border transition-transform duration-200"
             />
             <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-success border-2 border-bg-sidebar" />
           </div>
           {!c && (
             <>
-              <div className="flex-1 flex flex-col gap-0.5">
-                <span className="text-white text-sm font-semibold truncate">{userRole === 'admin' ? currentUser.name : userRole.charAt(0).toUpperCase() + userRole.slice(1) + ' User'}</span>
-                <span className="text-text-muted text-[11px] uppercase tracking-wide">{userRole}</span>
+              <div className="flex-1 flex flex-col gap-0.5 overflow-hidden">
+                <span className="text-white text-sm font-semibold truncate">{user.name}</span>
+                <span className="text-text-muted text-[11px] uppercase tracking-wide truncate">{user.role}</span>
               </div>
               <i className="ph-bold ph-dots-three-vertical text-[#666] ml-auto" />
             </>

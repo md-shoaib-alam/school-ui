@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PageHeader from '../../components/PageHeader';
-import { currentUser } from '../../data/dashboardData';
+import { adminUser as currentUser } from '../../data/adminData';
 
 export default function ProfilePage() {
   const [name, setName] = useState(currentUser.name);

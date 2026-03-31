@@ -1,4 +1,4 @@
-import type { NoticeItem } from '../data/dashboardData';
+import type { NoticeItem } from '../data/types';
 
 interface NoticeCardProps {
   notice: NoticeItem;

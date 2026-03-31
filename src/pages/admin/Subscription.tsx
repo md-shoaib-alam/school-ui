@@ -5,8 +5,8 @@ import {
   enterprisePlan,
   subscriptionDaysRemaining,
   invoices,
-} from '../../data/dashboardData';
-import type { InvoiceRecord } from '../../data/dashboardData';
+} from '../../data/adminData';
+import type { InvoiceRecord, PlanFeature } from '../../data/types';
 
 const invoiceColumns = [
   {
@@ -79,14 +79,14 @@ export default function SubscriptionPage() {
 
           <div className="grid grid-cols-2 gap-4 mb-6">
             <ul className="list-none flex flex-col gap-3">
-              {currentPlan.features.slice(0, 2).map((f, i) => (
+              {currentPlan.features.slice(0, 2).map((f: PlanFeature, i: number) => (
                 <li className="flex items-center gap-2.5 text-sm" key={i}>
                   <i className="ph-fill ph-check-circle text-success" /> {f.text}
                 </li>
               ))}
             </ul>
             <ul className="list-none flex flex-col gap-3">
-              {currentPlan.features.slice(2).map((f, i) => (
+              {currentPlan.features.slice(2).map((f: PlanFeature, i: number) => (
                 <li className="flex items-center gap-2.5 text-sm" key={i}>
                   <i className="ph-fill ph-check-circle text-success" /> {f.text}
                 </li>

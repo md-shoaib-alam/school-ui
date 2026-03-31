@@ -1,6 +1,7 @@
 import NoticeCard from '../../components/NoticeCard';
 import PageHeader from '../../components/PageHeader';
-import { notices } from '../../data/dashboardData';
+import { adminNotices } from '../../data/adminData';
+import type { NoticeItem } from '../../data/types';
 
 export default function NoticeBoardPage() {
   return (
@@ -12,7 +13,7 @@ export default function NoticeBoardPage() {
       />
 
       <div className="flex flex-col gap-4">
-        {notices.map((notice) => (
+        {adminNotices.map((notice: NoticeItem) => (
           <NoticeCard key={notice.id} notice={notice} />
         ))}
       </div>
