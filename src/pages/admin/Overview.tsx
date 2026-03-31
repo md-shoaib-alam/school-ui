@@ -1,7 +1,7 @@
-import MetricCard from '../components/MetricCard';
-import ChartPlaceholder from '../components/ChartPlaceholder';
-import PageHeader from '../components/PageHeader';
-import { overviewMetrics } from '../data/dashboardData';
+import MetricCard from '../../components/MetricCard';
+import ChartPlaceholder from '../../components/ChartPlaceholder';
+import PageHeader from '../../components/PageHeader';
+import { overviewMetrics } from '../../data/dashboardData';
 
 export default function OverviewPage() {
   return (

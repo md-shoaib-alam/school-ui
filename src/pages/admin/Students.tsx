@@ -1,8 +1,8 @@
-import MetricCard from '../components/MetricCard';
-import DataTable from '../components/DataTable';
-import PageHeader from '../components/PageHeader';
-import { studentMetrics, recentStudents } from '../data/dashboardData';
-import type { StudentRecord } from '../data/dashboardData';
+import MetricCard from '../../components/MetricCard';
+import DataTable from '../../components/DataTable';
+import PageHeader from '../../components/PageHeader';
+import { studentMetrics, recentStudents } from '../../data/dashboardData';
+import type { StudentRecord } from '../../data/dashboardData';
 
 const columns = [
   {

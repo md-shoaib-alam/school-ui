@@ -1,12 +1,12 @@
-import DataTable from '../components/DataTable';
-import PageHeader from '../components/PageHeader';
+import DataTable from '../../components/DataTable';
+import PageHeader from '../../components/PageHeader';
 import {
   currentPlan,
   enterprisePlan,
   subscriptionDaysRemaining,
   invoices,
-} from '../data/dashboardData';
-import type { InvoiceRecord } from '../data/dashboardData';
+} from '../../data/dashboardData';
+import type { InvoiceRecord } from '../../data/dashboardData';
 
 const invoiceColumns = [
   {

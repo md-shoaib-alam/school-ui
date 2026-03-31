@@ -1,20 +1,30 @@
 import { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
-import OverviewPage from './pages/OverviewPage';
-import AnalyticsPage from './pages/AnalyticsPage';
-import StudentsPage from './pages/StudentsPage';
-import GradebookPage from './pages/GradebookPage';
-import NoticeBoardPage from './pages/NoticeBoardPage';
-import SubscriptionPage from './pages/SubscriptionPage';
-import ProfilePage from './pages/ProfilePage';
-import SettingsPage from './pages/SettingsPage';
-import GenericPage from './pages/GenericPage';
-import StudentDashboard from './pages/StudentDashboard';
-import TeacherDashboard from './pages/TeacherDashboard';
-import { pages, currentUser as defaultAdmin } from './data/dashboardData';
-import { SignInPage, type UserRole } from './components/auth/sign-in';
+
+// Auth
+import { SignInPage } from './components/auth/sign-in';
 import { ResetPasswordPage } from './components/auth/reset-password';
+import type { UserRole } from './components/auth/sign-in';
+
+// Admin Pages
+import Overview from './pages/admin/Overview';
+import Analytics from './pages/admin/Analytics';
+import Students from './pages/admin/Students';
+import Gradebook from './pages/admin/Gradebook';
+import Notices from './pages/admin/Notices';
+import Subscription from './pages/admin/Subscription';
+
+// Shared Pages
+import Profile from './pages/shared/Profile';
+import Settings from './pages/shared/Settings';
+import Generic from './pages/shared/Generic';
+
+// Role Dashboards
+import StudentDashboard from './pages/student/Dashboard';
+import TeacherDashboard from './pages/teacher/Dashboard';
+
+import { pages, currentUser as defaultAdmin } from './data/dashboardData';
 
 interface User {
   email: string;
@@ -87,19 +97,32 @@ function App() {
     }
 
     switch (currentRequestedPage) {
-      case 'page-overview': return <OverviewPage />;
-      case 'page-analytics': return <AnalyticsPage />;
-      case 'page-students': return <StudentsPage />;
-      case 'page-gradebook': return <GradebookPage />;
-      case 'page-notice': return <NoticeBoardPage />;
-      case 'page-subscription': return <SubscriptionPage />;
-      case 'page-profile': return <ProfilePage />;
-      case 'page-settings': return <SettingsPage />;
+      case 'page-overview': return <Overview />;
+      case 'page-analytics': return <Analytics />;
+      case 'page-students': return <Students />;
+      case 'page-gradebook': return <Gradebook />;
+      case 'page-notice': return <Notices />;
+      case 'page-subscription': return <Subscription />;
+      case 'page-profile': return <Profile />;
+      case 'page-settings': return <Settings />;
       default: {
         const pageConfig = pages[currentRequestedPage];
-        return pageConfig
-          ? <GenericPage title={pageConfig.title} subtitle={pageConfig.subtitle} placeholder={`${pageConfig.title} Module Content`} />
-          : <GenericPage title="Page Not Found" subtitle="This page doesn't exist yet." placeholder="Coming Soon" />;
+        if (pageConfig) {
+          return (
+            <Generic 
+              title={pageConfig.title} 
+              subtitle={pageConfig.subtitle} 
+              placeholder={`${pageConfig.title} Module Content`} 
+            />
+          );
+        }
+        return (
+          <Generic 
+            title="Page Not Found" 
+            subtitle="This page doesn't exist yet." 
+            placeholder="Coming Soon" 
+          />
+        );
       }
     }
   }

@@ -1,7 +1,7 @@
-import MetricCard from '../components/MetricCard';
-import ChartPlaceholder from '../components/ChartPlaceholder';
-import PageHeader from '../components/PageHeader';
-import { analyticsMetrics } from '../data/dashboardData';
+import MetricCard from '../../components/MetricCard';
+import ChartPlaceholder from '../../components/ChartPlaceholder';
+import PageHeader from '../../components/PageHeader';
+import { analyticsMetrics } from '../../data/dashboardData';
 
 export default function AnalyticsPage() {
   return (

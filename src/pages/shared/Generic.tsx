@@ -1,5 +1,5 @@
-import ChartPlaceholder from '../components/ChartPlaceholder';
-import PageHeader from '../components/PageHeader';
+import ChartPlaceholder from '../../components/ChartPlaceholder';
+import PageHeader from '../../components/PageHeader';
 
 interface GenericPageProps {
   title: string;

@@ -1,6 +1,6 @@
-import NoticeCard from '../components/NoticeCard';
-import PageHeader from '../components/PageHeader';
-import { notices } from '../data/dashboardData';
+import NoticeCard from '../../components/NoticeCard';
+import PageHeader from '../../components/PageHeader';
+import { notices } from '../../data/dashboardData';
 
 export default function NoticeBoardPage() {
   return (

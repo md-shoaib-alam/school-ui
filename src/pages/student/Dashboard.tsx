@@ -1,9 +1,9 @@
-import PageHeader from '../components/PageHeader';
-import MetricCard from '../components/MetricCard';
-import ChartPlaceholder from '../components/ChartPlaceholder';
-import NoticeCard from '../components/NoticeCard';
-import { notices } from '../data/dashboardData';
-import type { MetricCard as MetricCardType } from '../data/dashboardData';
+import PageHeader from '../../components/PageHeader';
+import MetricCard from '../../components/MetricCard';
+import ChartPlaceholder from '../../components/ChartPlaceholder';
+import NoticeCard from '../../components/NoticeCard';
+import { notices } from '../../data/dashboardData';
+import type { MetricCard as MetricCardType } from '../../data/dashboardData';
 
 const studentMetrics: MetricCardType[] = [
   {

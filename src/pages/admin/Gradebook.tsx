@@ -1,6 +1,6 @@
-import MetricCard from '../components/MetricCard';
-import PageHeader from '../components/PageHeader';
-import { gradebookMetrics } from '../data/dashboardData';
+import MetricCard from '../../components/MetricCard';
+import PageHeader from '../../components/PageHeader';
+import { gradebookMetrics } from '../../data/dashboardData';
 
 export default function GradebookPage() {
   return (
