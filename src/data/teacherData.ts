@@ -83,3 +83,28 @@ export const teacherClasses: ClassSchedule[] = [
   { id: 'cl2', time: '11:15 AM', subject: 'Calculus I (Section B)', room: 'Lab 1', type: 'Practical' },
   { id: 'cl3', time: '02:00 PM', subject: 'Mathematics Seminar', room: 'Seminar Hall', type: 'Seminar' },
 ];
+
+export const teacherAttendance = [
+  { id: 'att1', studentId: '1', name: 'Emma Wilson', status: 'Present', date: '2024-04-01', class: 'Grade 12A - Math' },
+  { id: 'att2', studentId: '2', name: 'Noah Davis', status: 'Late', date: '2024-04-01', class: 'Grade 12A - Math' },
+  { id: 'att3', studentId: '3', name: 'Liam Smith', status: 'Absent', date: '2024-04-01', class: 'Grade 12A - Math' },
+  { id: 'att4', studentId: '4', name: 'Ava Miller', status: 'Present', date: '2024-04-01', class: 'Grade 12A - Math' },
+  { id: 'att5', studentId: '5', name: 'James Brown', status: 'Present', date: '2024-04-01', class: 'Grade 12A - Math' },
+  { id: 'att6', studentId: '6', name: 'Sophia Garcia', status: 'Late', date: '2024-04-01', class: 'Grade 12A - Math' },
+];
+
+export const teacherAssignments = [
+  { id: 'asgn1', title: 'Calculus Exercises Set 4', subject: 'Calculus I', dueDate: 'Apr 05, 2024', status: 'Pending Review', submissions: 18, total: 24 },
+  { id: 'asgn2', title: 'Probability Theory Quiz', subject: 'Statistics', dueDate: 'Apr 08, 2024', status: 'Active', submissions: 0, total: 30 },
+  { id: 'asgn3', title: 'Mid-term Project Proposal', subject: 'Advanced Math', dueDate: 'Apr 12, 2024', status: 'Draft', submissions: 0, total: 22 },
+];
+
+export const teacherStudentList = [
+  { id: 's1', name: 'Emma Wilson', email: 'emma.w@school.com', grade: '12A', performance: 'Excellent', avatar: 'https://i.pravatar.cc/150?img=1' },
+  { id: 's2', name: 'Noah Davis', email: 'noah.d@school.com', grade: '12A', performance: 'Good', avatar: 'https://i.pravatar.cc/150?img=2' },
+  { id: 's3', name: 'Liam Smith', email: 'liam.s@school.com', grade: '12A', performance: 'Average', avatar: 'https://i.pravatar.cc/150?img=3' },
+  { id: 's4', name: 'Ava Miller', email: 'ava.m@school.com', grade: '12A', performance: 'Good', avatar: 'https://i.pravatar.cc/150?img=4' },
+  { id: 's5', name: 'James Brown', email: 'james.b@school.com', grade: '12A', performance: 'Excellent', avatar: 'https://i.pravatar.cc/150?img=5' },
+  { id: 's6', name: 'Sophia Garcia', email: 'sophia.g@school.com', grade: '12A', performance: 'Good', avatar: 'https://i.pravatar.cc/150?img=6' },
+];
+

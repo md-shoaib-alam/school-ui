@@ -42,34 +42,34 @@ export default function TopHeader({ activePage, isDarkMode, onToggleTheme, user,
       <div className="flex gap-4 items-center">
         {/* User Greeting (Desktop) */}
         {user && (
-          <div className="hidden md:flex flex-col items-end mr-4">
-            <span className="text-xs text-text-muted uppercase tracking-wider font-semibold">{user.role}</span>
-            <span className="text-sm text-text-main font-medium">Hello, {user.name.split(' ')[0]}</span>
+          <div className="hidden md:flex flex-col items-end mr-4 whitespace-nowrap">
+            <span className="text-[10px] text-text-muted uppercase tracking-[0.1em] font-bold">{user.role}</span>
+            <span className="text-sm text-text-main font-semibold">Hello, {user.name.split(' ')[0]}</span>
           </div>
         )}
 
-        <div
-          className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]"
-          onClick={onToggleTheme}
-          title="Toggle Theme"
-        >
-          <i className={`ph ${isDarkMode ? 'ph-moon' : 'ph-sun'}`} />
-        </div>
-        
-        <div className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]">
-          <i className="ph ph-bell" />
-          <div className="absolute -top-1 -right-1 bg-danger w-2.5 h-2.5 rounded-full border-2 border-bg-main" />
-        </div>
+        <div className="flex items-center gap-3">
+          <div
+            className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]"
+            onClick={onToggleTheme}
+            title="Toggle Theme"
+          >
+            <i className={`ph ${isDarkMode ? 'ph-moon' : 'ph-sun'} text-lg`} />
+          </div>
+          
+          <div className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]">
+            <i className="ph ph-bell text-lg" />
+            <div className="absolute top-2.5 right-2.5 bg-danger w-2 h-2 rounded-full border-2 border-bg-main shadow-[0_0_8px_rgba(239,71,111,0.5)]" />
+          </div>
 
-        {onLogout && (
           <div 
             className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-danger hover:border-danger/50"
             onClick={onLogout}
-            title="Log Out"
+            title="Logout"
           >
-            <i className="ph ph-sign-out" />
+            <i className="ph ph-sign-out text-lg" />
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

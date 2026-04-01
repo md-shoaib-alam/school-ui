@@ -12,9 +12,9 @@ interface TeacherDashboardProps {
 export default function TeacherDashboard({ isEmpty = false }: TeacherDashboardProps) {
   return (
     <div className="space-y-8 animate-element">
-      <PageHeader 
-        title="Faculty Hub" 
-        subtitle="Manage your classes, student performance and announcements." 
+      <PageHeader
+        title="Faculty Hub"
+        subtitle="Manage your classes, student performance and announcements."
         action={isEmpty ? undefined : { label: 'New Announcement', icon: 'ph-plus' }}
       />
 
