@@ -3,6 +3,7 @@ import {
   navigationSections,
   teacherNavigationSections,
   studentNavigationSections,
+  superAdminNavigationSections,
   profileDropdownItems,
 } from '../data/dashboardData';
 import { adminUser as currentUser } from '../data/adminData';
@@ -25,7 +26,8 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
   const [openMenuId, setOpenMenuId] = useState<string | null>(
     user.role === 'teacher' ? 'teacher-dashboard' :
       user.role === 'student' ? 'student-dashboard' :
-        'admin-dashboard'
+        user.role === 'super-admin' ? 'super-admin-dashboard' :
+          'admin-dashboard'
   );
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
@@ -80,7 +82,8 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
   const sourceSections =
     user.role === 'teacher' ? teacherNavigationSections :
       user.role === 'student' ? studentNavigationSections :
-        navigationSections;
+        user.role === 'super-admin' ? superAdminNavigationSections :
+          navigationSections;
 
   const filteredSections = sourceSections.filter(section =>
     !section.allowedRoles || section.allowedRoles.includes(user.role)
@@ -108,7 +111,7 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
       )}
 
       <aside
-        className={`bg-bg-sidebar lg:rounded-3xl lg:border lg:border-border flex flex-col py-6 px-4 fixed lg:relative inset-y-0 left-0 shadow-[0_10px_30px_rgba(0,0,0,0.5)] shrink-0 z-[1000] transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'} ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        className={`bg-bg-sidebar lg:rounded-3xl lg:border lg:border-border flex flex-col py-6 px-4 fixed lg:relative inset-y-0 left-0 shrink-0 z-[1000] transition-all duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${c ? 'w-[88px]' : 'w-[280px]'} ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
         id="sidebar"
       >
         {/* Toggle */}
@@ -179,8 +182,8 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
                       onMouseLeave={() => c && setHoveredNavId(null)}
                     >
                       <div
-                        className={`flex items-center rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer active:scale-[0.98] active:bg-white/5 hover:text-text-main hover:bg-white/[0.03] ${c ? 'justify-center p-3.5' : 'gap-3.5 py-3 px-4 justify-between'
-                          } ${isActive ? 'bg-bg-card text-text-main' : 'text-text-muted'}`}
+                        className={`flex items-center rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer active:scale-[0.98] active:bg-bg-hover hover:text-text-main hover:bg-bg-hover ${c ? 'justify-center p-3.5' : 'gap-3.5 py-3 px-4 justify-between'
+                          } ${isActive ? 'bg-bg-card text-text-main shadow-sm' : 'text-text-muted'}`}
                         onClick={() => handleMenuClick(item)}
                       >
                         <div className={`flex items-center ${c ? 'gap-0' : 'gap-3.5'}`}>
@@ -202,8 +205,8 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
                             {item.subItems!.map((sub) => (
                               <li className="relative mb-0.5" key={sub.targetPage}>
                                 <a
-                                  className={`block relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-white hover:bg-white/[0.02] ${sub.targetPage === activePage
-                                    ? 'bg-white/5 text-text-main border border-border'
+                                  className={`block relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-text-main hover:bg-bg-hover ${sub.targetPage === activePage
+                                    ? 'bg-bg-card text-text-main border border-border shadow-sm'
                                     : 'text-text-muted'
                                     }`}
                                   onClick={(e) => handleSubItemClick(sub, e)}
@@ -226,8 +229,8 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
                             {item.subItems!.map((sub) => (
                               <li key={sub.targetPage}>
                                 <a
-                                  className={`block py-2.5 px-4 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer hover:text-white hover:bg-white/[0.02] ${sub.targetPage === activePage
-                                    ? 'bg-white/5 text-text-main border border-border'
+                                  className={`block py-2.5 px-4 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer hover:text-text-main hover:bg-bg-hover ${sub.targetPage === activePage
+                                    ? 'bg-bg-card text-text-main border border-border shadow-sm'
                                     : 'text-text-muted'
                                     }`}
                                   onClick={(e) => handleSubItemClick(sub, e)}
@@ -246,7 +249,7 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
                           className="fixed bg-bg-sidebar border border-border rounded-2xl py-2.5 px-4 shadow-[0_10px_40px_rgba(0,0,0,0.5)] z-[5000] animate-slide-in whitespace-nowrap after:content-[''] after:absolute after:-left-[20px] after:top-0 after:w-[20px] after:h-full after:bg-transparent"
                           style={{ top: `${hoveredItemTop}px`, left: '78px' }}
                         >
-                          <span className="text-white text-[14px]">{item.label}</span>
+                          <span className="text-text-main text-[14px]">{item.label}</span>
                         </div>
                       )}
                     </li>

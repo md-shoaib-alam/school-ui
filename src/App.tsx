@@ -22,6 +22,13 @@ import AdminClasses from './pages/admin/Classes';
 import AdminSections from './pages/admin/Sections';
 import AdminSubjects from './pages/admin/Subjects';
 import AdminTimetable from './pages/admin/Timetable';
+import SuperAdminOverview from './pages/super-admin/Overview';
+import SystemStats from './pages/super-admin/SystemStats';
+import { AllSchools as SAAllSchools, AddSchool as SAAddSchool } from './pages/super-admin/Schools';
+import { AllAdmins as SAAllAdmins, AllTeachers as SAAllTeachers, AllStudents as SAAllStudents } from './pages/super-admin/Users';
+import { AllPlans as SAAllPlans, Billing as SABilling } from './pages/super-admin/Plans';
+import { Reports as SAReports, PlatformSettings as SAPlatformSettings } from './pages/super-admin/Control';
+import { SupportTickets as SASupportTickets, ContactRequests as SAContactRequests } from './pages/super-admin/Support';
 
 // Shared Pages
 import Profile from './pages/shared/Profile';
@@ -71,28 +78,78 @@ function App() {
 
   useEffect(() => {
     document.body.classList.toggle('light-mode', !isDarkMode);
+    
+    // 1. Check for initial super-admin route
+    const searchParams = new URLSearchParams(window.location.search);
+    const path = window.location.pathname;
+    
+    if (searchParams.get('role') === 'superadmin' || path === '/superadmin') {
+      const superAdminUser: User = {
+        email: 'ceo@platform.com',
+        role: 'super-admin',
+        name: 'Alex Sterling',
+      };
+      setUser(superAdminUser);
+      // Clean up URL and set hash
+      window.history.replaceState({}, '', '/');
+      window.location.hash = 'page-super-overview';
+      setActivePage('page-super-overview');
+      return;
+    }
+
+    // 2. Handle hash-based navigation on load
+    const hash = window.location.hash.replace('#', '');
+    if (hash && hash !== activePage) {
+      setActivePage(hash);
+    }
   }, [isDarkMode]);
+
+  // Sync state to hash whenever activePage changes
+  useEffect(() => {
+    if (user) {
+      window.location.hash = activePage;
+    }
+  }, [activePage, user]);
+
+  // Listen for browser back/forward buttons
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && hash !== activePage) {
+        setActivePage(hash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [activePage]);
 
   const handleSignIn = (data: { email: string; role: UserRole }) => {
     // Mock login logic
     const mockUser: User = {
       email: data.email,
       role: data.role,
-      name: data.role === 'admin' ? defaultAdmin.name : data.role.charAt(0).toUpperCase() + data.role.slice(1) + ' User'
+      name: data.role === 'admin' ? defaultAdmin.name : 
+             data.role === 'super-admin' ? 'Super Admin' :
+             data.role.charAt(0).toUpperCase() + data.role.slice(1) + ' User'
     };
     setUser(mockUser);
 
-    // Set default page based on role
+    // Set default page based on role and update hash
+    let newPage = 'page-overview';
     if (data.role === 'student' || data.role === 'teacher') {
-      setActivePage('page-dashboard');
-    } else {
-      setActivePage('page-overview');
+      newPage = 'page-dashboard';
+    } else if (data.role === 'super-admin') {
+      newPage = 'page-super-overview';
     }
+    
+    setActivePage(newPage);
+    window.location.hash = newPage;
   };
 
   const handleLogout = () => {
     setUser(null);
     setActivePage('page-overview');
+    window.location.hash = '';
     setAuthView('signin');
   };
 
@@ -111,9 +168,12 @@ function App() {
   }
 
   function renderPage() {
-    // If it's a student/teacher, treat 'page-overview' as 'page-dashboard'
-    const currentRequestedPage = (activePage === 'page-overview' && user?.role !== 'admin')
-      ? 'page-dashboard'
+    // If it's a student/teacher/super-admin, treat 'page-overview' as their specific dashboard
+    const currentRequestedPage = (activePage === 'page-overview') 
+      ? (user?.role === 'student' ? 'page-dashboard' : 
+         user?.role === 'teacher' ? 'page-dashboard' :
+         user?.role === 'super-admin' ? 'page-super-overview' : 
+         activePage)
       : activePage;
 
     // Check for empty data state if specifically on dashboard
@@ -127,6 +187,31 @@ function App() {
     }
 
     switch (currentRequestedPage) {
+      case 'page-super-overview': return <SuperAdminOverview />;
+      case 'page-system-stats': return <SystemStats />;
+      case 'page-sa-all-schools': return <SAAllSchools />;
+      case 'page-sa-add-school': return <SAAddSchool />;
+      case 'page-sa-school-details': return <Generic title="School Details" subtitle="Full Institution Profile" placeholder="Detailed School Meta & History" />;
+      case 'page-sa-all-admins': return <SAAllAdmins />;
+      case 'page-sa-all-teachers': return <SAAllTeachers />;
+      case 'page-sa-all-students': return <SAAllStudents />;
+      case 'page-sa-all-plans': return <SAAllPlans />;
+      case 'page-sa-create-plan': return <Generic title="Create Subscription Plan" subtitle="Tier Design & Metrics" placeholder="Plan Builder Utility" />;
+      case 'page-sa-payments':
+      case 'page-sa-transactions':
+      case 'page-sa-invoices':
+        return <SABilling />;
+      case 'page-sa-revenue-reports':
+      case 'page-sa-usage-reports':
+        return <SAReports />;
+      case 'page-sa-platform-settings':
+        return <SAPlatformSettings />;
+      case 'page-sa-roles-permissions':
+        return <Generic title="Global Roles & Permissions" subtitle="RBAC Configuration" placeholder="Permission Matrix" />;
+      case 'page-sa-tickets':
+        return <SASupportTickets />;
+      case 'page-sa-contact-requests':
+        return <SAContactRequests />;
       case 'page-overview': return <Overview />;
       case 'page-analytics': return <Analytics />;
       case 'page-students': {

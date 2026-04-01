@@ -333,6 +333,136 @@ export const teacherNavigationSections: NavSection[] = [
   },
 ];
 
+
+export const superAdminNavigationSections: NavSection[] = [
+  {
+    title: 'PLATFORM OVERVIEW',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'super-admin-dashboard',
+        icon: 'ph-chart-pie',
+        label: 'Dashboard',
+        subItems: [
+          { label: 'Overview', targetPage: 'page-super-overview' },
+          { label: 'System Stats', targetPage: 'page-system-stats' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'SCHOOLS MANAGEMENT',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'sa-schools',
+        icon: 'ph-buildings',
+        label: 'Schools',
+        subItems: [
+          { label: 'All Schools', targetPage: 'page-sa-all-schools' },
+          { label: 'Add School', targetPage: 'page-sa-add-school' },
+          { label: 'School Details', targetPage: 'page-sa-school-details' },
+        ],
+      },
+      {
+        id: 'sa-users',
+        icon: 'ph-users',
+        label: 'Users',
+        subItems: [
+          { label: 'All Admins', targetPage: 'page-sa-all-admins' },
+          { label: 'All Teachers', targetPage: 'page-sa-all-teachers' },
+          { label: 'All Students', targetPage: 'page-sa-all-students' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'SUBSCRIPTIONS',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'sa-plans',
+        icon: 'ph-package',
+        label: 'Plans',
+        subItems: [
+          { label: 'All Plans', targetPage: 'page-sa-all-plans' },
+          { label: 'Create Plan', targetPage: 'page-sa-create-plan' },
+        ],
+      },
+      {
+        id: 'sa-billing',
+        icon: 'ph-credit-card',
+        label: 'Billing',
+        subItems: [
+          { label: 'Payments', targetPage: 'page-sa-payments' },
+          { label: 'Transactions', targetPage: 'page-sa-transactions' },
+          { label: 'Invoices', targetPage: 'page-sa-invoices' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'SYSTEM CONTROL',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'sa-reports',
+        icon: 'ph-notebook',
+        label: 'Reports',
+        subItems: [
+          { label: 'Revenue Reports', targetPage: 'page-sa-revenue-reports' },
+          { label: 'Usage Reports', targetPage: 'page-sa-usage-reports' },
+        ],
+      },
+      {
+        id: 'sa-settings',
+        icon: 'ph-gear',
+        label: 'Settings',
+        subItems: [
+          { label: 'Platform Settings', targetPage: 'page-sa-platform-settings' },
+          { label: 'Roles & Permissions', targetPage: 'page-sa-roles-permissions' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'SUPPORT',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'sa-tickets',
+        icon: 'ph-ticket',
+        label: 'Support Tickets',
+        targetPage: 'page-sa-tickets',
+      },
+      {
+        id: 'sa-contact',
+        icon: 'ph-hand-waving',
+        label: 'Contact Requests',
+        targetPage: 'page-sa-contact-requests',
+      },
+    ],
+  },
+  {
+    title: 'ACCOUNT',
+    allowedRoles: ['super-admin'],
+    items: [
+      {
+        id: 'sa-profile',
+        icon: 'ph-user-circle',
+        label: 'Profile',
+        targetPage: 'page-profile',
+      },
+      {
+        id: 'sa-password',
+        icon: 'ph-key',
+        label: 'Change Password',
+        targetPage: 'page-change-password',
+      },
+    ],
+  },
+];
+
 // ── Profile Dropdown Items ─────────────────
 
 export const profileDropdownItems: ProfileDropdownItem[] = [
@@ -419,4 +549,23 @@ export const pages: Record<string, PageConfig> = {
   'page-student-attendance-history': { id: 'page-student-attendance-history', title: 'Attendance Logs', subtitle: 'View your historical attendance records.', breadcrumb: ['Attendance', 'History'] },
   'page-student-results-exam': { id: 'page-student-results-exam', title: 'Examination Results', subtitle: 'Recent exam marks and performance data.', breadcrumb: ['Marks', 'Exam Results'] },
   'page-student-results-report': { id: 'page-student-results-report', title: 'Personal Report Card', subtitle: 'Download and view your term-end reports.', breadcrumb: ['Marks', 'Report Card'] },
+  'page-super-overview': { id: 'page-super-overview', title: 'Platform Hub', subtitle: 'Global administration and system health overview.', breadcrumb: ['Platform', 'Dashboard', 'Overview'] },
+  'page-system-stats': { id: 'page-system-stats', title: 'System Analytics', subtitle: 'In-depth server and infrastructure performance data.', breadcrumb: ['Platform', 'Dashboard', 'System Stats'] },
+  'page-sa-all-schools': { id: 'page-sa-all-schools', title: 'Institute Directory', subtitle: 'Comprehensive list of all schools on the platform.', breadcrumb: ['Management', 'Schools', 'All Schools'] },
+  'page-sa-add-school': { id: 'page-sa-add-school', title: 'Onboard School', subtitle: 'Register and configure a new educational institute.', breadcrumb: ['Management', 'Schools', 'Add School'] },
+  'page-sa-school-details': { id: 'page-sa-school-details', title: 'School Dossier', subtitle: 'Detailed view of school configuration and usage.', breadcrumb: ['Management', 'Schools', 'Details'] },
+  'page-sa-all-admins': { id: 'page-sa-all-admins', title: 'Admin Registry', subtitle: 'Global school administrators management.', breadcrumb: ['Management', 'Users', 'All Admins'] },
+  'page-sa-all-teachers': { id: 'page-sa-all-teachers', title: 'Faculty Directory', subtitle: 'Global list of teachers across all institutes.', breadcrumb: ['Management', 'Users', 'All Teachers'] },
+  'page-sa-all-students': { id: 'page-sa-all-students', title: 'Student Database', subtitle: 'Global student records management.', breadcrumb: ['Management', 'Users', 'All Students'] },
+  'page-sa-all-plans': { id: 'page-sa-all-plans', title: 'Subscription Plans', subtitle: 'Manage available platform tiers and pricing.', breadcrumb: ['Subscriptions', 'Plans', 'All Plans'] },
+  'page-sa-create-plan': { id: 'page-sa-create-plan', title: 'New Plan', subtitle: 'Design and launch a new subscription tier.', breadcrumb: ['Subscriptions', 'Plans', 'Create'] },
+  'page-sa-payments': { id: 'page-sa-payments', title: 'Payment Stream', subtitle: 'Real-time incoming payment processing logs.', breadcrumb: ['Subscriptions', 'Billing', 'Payments'] },
+  'page-sa-transactions': { id: 'page-sa-transactions', title: 'Ledger', subtitle: 'Global financial transaction history.', breadcrumb: ['Subscriptions', 'Billing', 'Transactions'] },
+  'page-sa-invoices': { id: 'page-sa-invoices', title: 'Invoice Archive', subtitle: 'Generated billing documents for institutes.', breadcrumb: ['Subscriptions', 'Billing', 'Invoices'] },
+  'page-sa-revenue-reports': { id: 'page-sa-revenue-reports', title: 'Revenue Analysis', subtitle: 'Global financial performance and growth metrics.', breadcrumb: ['System Control', 'Reports', 'Revenue'] },
+  'page-sa-usage-reports': { id: 'page-sa-usage-reports', title: 'Platform Usage', subtitle: 'User engagement and feature adoption trends.', breadcrumb: ['System Control', 'Reports', 'Usage'] },
+  'page-sa-platform-settings': { id: 'page-sa-platform-settings', title: 'System Config', subtitle: 'Core platform parameters and global settings.', breadcrumb: ['System Control', 'Settings', 'Platform Settings'] },
+  'page-sa-roles-permissions': { id: 'page-sa-roles-permissions', title: 'Access Control', subtitle: 'Define global roles and permission hierarchies.', breadcrumb: ['System Control', 'Settings', 'Roles & Permissions'] },
+  'page-sa-tickets': { id: 'page-sa-tickets', title: 'Support Hub', subtitle: 'Active institute and user support tickets.', breadcrumb: ['Support', 'Tickets'] },
+  'page-sa-contact-requests': { id: 'page-sa-contact-requests', title: 'Partnership Leads', subtitle: 'Inquiries from new schools and partners.', breadcrumb: ['Support', 'Contact Requests'] },
 };

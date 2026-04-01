@@ -17,7 +17,7 @@ const GoogleIcon = () => (
 
 // --- TYPE DEFINITIONS ---
 
-export type UserRole = 'admin' | 'teacher' | 'student';
+export type UserRole = 'admin' | 'teacher' | 'student' | 'super-admin';
 
 interface SignInPageProps {
   title?: React.ReactNode;
