@@ -15,6 +15,13 @@ import Gradebook from './pages/admin/Gradebook';
 import Notices from './pages/admin/Notices';
 import Subscription from './pages/admin/Subscription';
 import Finance from './pages/admin/Finance';
+import AdminTeachers from './pages/admin/Teachers';
+import AdminParents from './pages/admin/Parents';
+import AdminStaff from './pages/admin/Staff';
+import AdminClasses from './pages/admin/Classes';
+import AdminSections from './pages/admin/Sections';
+import AdminSubjects from './pages/admin/Subjects';
+import AdminTimetable from './pages/admin/Timetable';
 
 // Shared Pages
 import Profile from './pages/shared/Profile';
@@ -155,6 +162,13 @@ function App() {
         return <Generic title="Assignments" subtitle="Coursework Hub" placeholder="Assignments Module Content" />;
       }
       case 'page-finance': return <Finance />;
+      case 'page-teachers': return <AdminTeachers />;
+      case 'page-parents': return <AdminParents />;
+      case 'page-staff': return <AdminStaff />;
+      case 'page-admin-classes': return <AdminClasses />;
+      case 'page-admin-sections': return <AdminSections />;
+      case 'page-admin-subjects': return <AdminSubjects />;
+      case 'page-admin-timetable': return <AdminTimetable />;
       case 'page-notice': {
         if (user?.role === 'teacher') return <TeacherNotices />;
         return <Notices />;
@@ -196,7 +210,7 @@ function App() {
   }
 
   return (
-    <div className="flex h-screen w-full bg-bg-outer overflow-hidden p-0 lg:p-4 gap-0 lg:gap-4 font-sans text-text-main antialiased selection:bg-accent/30">
+    <div className="flex h-screen w-full bg-bg-outer overflow-hidden p-0 lg:px-0.5 lg:pt-1 lg:pb-8 gap-0 lg:gap-2 font-sans text-text-main antialiased selection:bg-accent/30">
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
@@ -213,7 +227,7 @@ function App() {
           onLogout={handleLogout}
           onOpenSidebar={() => setIsSidebarOpen(true)}
         />
-        <div className="flex-1 overflow-y-auto p-4 lg:p-8 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-[#333] [&::-webkit-scrollbar-thumb]:rounded relative">
+        <div className="flex-1 overflow-y-auto p-4 lg:px-5 lg:pt-4 lg:pb-4 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-[#333] [&::-webkit-scrollbar-thumb]:rounded relative">
           <section className="animate-fade-in" key={activePage}>
             {renderPage()}
           </section>
