@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
+import { GooeyToaster } from 'goey-toast';
+import 'goey-toast/styles.css';
 
 // Auth
 import { SignInPage } from './components/auth/sign-in';
@@ -22,12 +24,26 @@ import AdminClasses from './pages/admin/Classes';
 import AdminSections from './pages/admin/Sections';
 import AdminSubjects from './pages/admin/Subjects';
 import AdminTimetable from './pages/admin/Timetable';
+import AdminExams from './pages/admin/Exams';
+import HolidaysPage from './pages/admin/Holidays';
+import FinanceConcessionPage from './pages/admin/FinanceConcession';
+import FinanceExpensePage from './pages/admin/FinanceExpense';
+import PrintIDPage from './pages/admin/PrintID';
+import SessionYearPage from './pages/admin/SessionYear';
+import SchoolWebsitePage from './pages/admin/SchoolWebsite';
+import TransferCertificatePage from './pages/admin/TransferCertificate';
+import SASchoolBranding from './pages/super-admin/SchoolBranding';
 import SuperAdminOverview from './pages/super-admin/Overview';
 import SystemStats from './pages/super-admin/SystemStats';
 import { AllSchools as SAAllSchools, AddSchool as SAAddSchool } from './pages/super-admin/Schools';
 import { AllAdmins as SAAllAdmins, AllTeachers as SAAllTeachers, AllStudents as SAAllStudents } from './pages/super-admin/Users';
 import { AllPlans as SAAllPlans, Billing as SABilling } from './pages/super-admin/Plans';
-import { Reports as SAReports, PlatformSettings as SAPlatformSettings } from './pages/super-admin/Control';
+import { 
+  Reports as SAReports, 
+  PlatformSettings as SAPlatformSettings,
+  WebsiteTemplates as SAWebsiteTemplates,
+  MobileConfig as SAMobileConfig
+} from './pages/super-admin/Control';
 import { SupportTickets as SASupportTickets, ContactRequests as SAContactRequests } from './pages/super-admin/Support';
 
 // Shared Pages
@@ -210,15 +226,18 @@ function App() {
         return <Generic title="Global Roles & Permissions" subtitle="RBAC Configuration" placeholder="Permission Matrix" />;
       case 'page-sa-tickets':
         return <SASupportTickets />;
-      case 'page-sa-contact-requests':
-        return <SAContactRequests />;
+      case 'page-sa-contact-requests': return <SAContactRequests />;
+      case 'page-sa-web-templates': return <SAWebsiteTemplates />;
+      case 'page-sa-mobile-config': return <SAMobileConfig />;
+      case 'page-sa-school-branding': return <SASchoolBranding />;
       case 'page-overview': return <Overview />;
       case 'page-analytics': return <Analytics />;
       case 'page-students': {
         if (user?.role === 'teacher') return <TeacherStudents />;
         return <Students />;
       }
-      case 'page-gradebook': {
+      case 'page-gradebook':
+      case 'page-admin-results': {
         if (user?.role === 'teacher') return <TeacherGradebook />;
         if (user?.role === 'student') return <StudentGradebook />;
         return <Gradebook />;
@@ -233,10 +252,11 @@ function App() {
         if (user?.role === 'student') return <StudentTimetable />;
         return <Generic title="Timetable" subtitle="Institutional View" placeholder="Timetable Placeholder" />;
       }
-      case 'page-exams': {
+      case 'page-exams':
+      case 'page-admin-exams': {
         if (user?.role === 'teacher') return <TeacherExams />;
         if (user?.role === 'student') return <StudentExams />;
-        return <Generic title="Exams" subtitle="Institutional View" placeholder="Exams Placeholder" />;
+        return <AdminExams />;
       }
       case 'page-homework': {
         if (user?.role === 'teacher') return <TeacherHomework />;
@@ -254,6 +274,13 @@ function App() {
       case 'page-admin-sections': return <AdminSections />;
       case 'page-admin-subjects': return <AdminSubjects />;
       case 'page-admin-timetable': return <AdminTimetable />;
+      case 'page-admin-holidays': return <HolidaysPage />;
+      case 'page-admin-finance-concession': return <FinanceConcessionPage />;
+      case 'page-admin-finance-expense': return <FinanceExpensePage />;
+      case 'page-admin-print-id': return <PrintIDPage />;
+      case 'page-admin-session': return <SessionYearPage />;
+      case 'page-admin-website': return <SchoolWebsitePage />;
+      case 'page-admin-print-tc': return <TransferCertificatePage />;
       case 'page-notice': {
         if (user?.role === 'teacher') return <TeacherNotices />;
         return <Notices />;
@@ -296,6 +323,7 @@ function App() {
 
   return (
     <div className="flex h-screen w-full bg-bg-outer overflow-hidden p-0 lg:px-0.5 lg:pt-1 lg:pb-8 gap-0 lg:gap-2 font-sans text-text-main antialiased selection:bg-accent/30">
+      <GooeyToaster position="top-center" duration={2000} />
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}

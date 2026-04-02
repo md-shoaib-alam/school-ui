@@ -1,4 +1,5 @@
 import PageHeader from '../../components/PageHeader';
+import { gooeyToast } from 'goey-toast';
 
 export default function AdminTeachers() {
   const teachers = [
@@ -18,14 +19,23 @@ export default function AdminTeachers() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {teachers.map(teacher => (
           <div key={teacher.id} className="bg-bg-card border border-border rounded-3xl p-6 group hover:border-accent/40 shadow-xl shadow-black/10 transition-all">
-            <div className="flex items-center gap-5 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-accent/10 border border-border flex items-center justify-center text-accent text-2xl font-black">
-                {teacher.name.charAt(0)}
+            <div className="flex items-center justify-between gap-5 mb-6">
+              <div className="flex items-center gap-5">
+                <div className="w-16 h-16 rounded-2xl bg-accent/10 border border-border flex items-center justify-center text-accent text-2xl font-black">
+                  {teacher.name.charAt(0)}
+                </div>
+                <div>
+                  <h4 className="text-white font-bold">{teacher.name}</h4>
+                  <p className="text-text-muted text-xs font-bold uppercase tracking-wider">{teacher.subject}</p>
+                </div>
               </div>
-              <div>
-                <h4 className="text-white font-bold">{teacher.name}</h4>
-                <p className="text-text-muted text-xs font-bold uppercase tracking-wider">{teacher.subject}</p>
-              </div>
+              <button 
+                className="w-10 h-10 rounded-xl bg-bg-sidebar border border-border flex items-center justify-center text-text-muted hover:text-danger hover:border-danger/50 transition-all"
+                onClick={() => gooeyToast.error(`Faculty Removed`)}
+                title="Delete Teacher"
+              >
+                <i className="ph ph-trash text-lg" />
+              </button>
             </div>
             <div className="space-y-3 mb-6">
               <div className="flex justify-between text-xs">

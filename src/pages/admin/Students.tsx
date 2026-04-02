@@ -3,6 +3,7 @@ import DataTable from '../../components/DataTable';
 import PageHeader from '../../components/PageHeader';
 import { studentMetrics, recentStudents } from '../../data/adminData';
 import type { StudentRecord, MetricCard as MetricCardType } from '../../data/types';
+import { gooeyToast } from 'goey-toast';
 
 const columns = [
   {
@@ -41,6 +42,27 @@ const columns = [
       );
     },
   },
+  {
+    key: 'actions',
+    header: 'Actions',
+    align: 'right' as const,
+    render: (s: StudentRecord) => (
+      <div className="flex justify-end gap-2">
+        <button 
+          className="p-1.5 hover:bg-bg-outer rounded-lg text-text-muted transition-colors"
+          onClick={() => gooeyToast.info(`Editing ${s.name}`)}
+        >
+          <i className="ph ph-pencil-simple text-base" />
+        </button>
+        <button 
+          className="p-1.5 hover:bg-danger/10 hover:text-danger rounded-lg text-text-muted transition-colors"
+          onClick={() => gooeyToast.error(`Deleted ${s.name}`)}
+        >
+          <i className="ph ph-trash text-base" />
+        </button>
+      </div>
+    ),
+  },
 ];
 
 export default function StudentsPage() {
@@ -49,7 +71,11 @@ export default function StudentsPage() {
       <PageHeader
         title="Student Directory"
         subtitle="Manage enrollments, profiles, and academic records."
-        action={{ label: 'Add Student', icon: 'ph-user-plus' }}
+        action={{ 
+          label: 'Add Student', 
+          icon: 'ph-user-plus',
+          onClick: () => gooeyToast.success('Opening Enrollment Form')
+        }}
       />
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 mb-6">

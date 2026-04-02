@@ -2,46 +2,50 @@ import PageHeader from '../../components/PageHeader';
 
 export default function AdminSections() {
   const sections = [
-    { id: '1', name: 'Science-A', class: 'Grade 12', students: '42', room: 'R-101' },
-    { id: '2', name: 'Commerce-B', class: 'Grade 11', students: '38', room: 'R-204' },
-    { id: '3', name: 'Arts-C', class: 'Grade 12', students: '35', room: 'R-105' },
+    { id: '1', name: 'Section A', grade: 'Grade 12', dept: 'Science', students: 22, capacity: 25, room: 'R-101', wing: 'North Wing', teacher: 'Dr. Sarah Smith' },
+    { id: '2', name: 'Section B', grade: 'Grade 11', dept: 'Commerce', students: 24, capacity: 25, room: 'R-204', wing: 'East Wing', teacher: 'Prof. John Doe' },
+    { id: '3', name: 'Section C', grade: 'Grade 12', dept: 'Arts', students: 18, capacity: 25, room: 'R-105', wing: 'South Wing', teacher: 'Mrs. Emily Brown' },
+    { id: '4', name: 'Section A', grade: 'Grade 11', dept: 'Science', students: 25, capacity: 25, room: 'R-102', wing: 'North Wing', teacher: 'Mr. David Wilson' },
   ];
 
   return (
-    <div className="space-y-8 animate-element mb-12">
+    <div className="py-4 space-y-6">
       <PageHeader 
-        title="Institutional Sections" 
-        subtitle="Manage academic subdivisions, classroom assignments, and student capacities."
-        action={{ label: 'Create New Section', icon: 'ph-plus' }}
+        title="Sections" 
+        subtitle="Manage classroom sections and assignments."
+        action={{ label: 'Add Section', icon: 'ph-plus' }}
       />
 
-      <div className="bg-bg-card border border-border rounded-3xl overflow-hidden shadow-2xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-bg-sidebar/50 border-b border-border">
-                <th className="px-6 py-4 text-[11px] uppercase tracking-wider text-text-muted font-black">Section Name</th>
-                <th className="px-6 py-4 text-[11px] uppercase tracking-wider text-text-muted font-black">Grade Level</th>
-                <th className="px-6 py-4 text-[11px] uppercase tracking-wider text-text-muted font-black">Classroom</th>
-                <th className="px-6 py-4 text-[11px] uppercase tracking-wider text-text-muted font-black">Strength</th>
-                <th className="px-6 py-4 text-[11px] uppercase tracking-wider text-text-muted font-black">Action</th>
+      <div className="border border-border rounded-lg bg-bg-card overflow-hidden">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-border bg-bg-sidebar/30">
+              <th className="p-4 text-xs font-bold text-text-muted uppercase">Section</th>
+              <th className="p-4 text-xs font-bold text-text-muted uppercase">Parent Grade</th>
+              <th className="p-4 text-xs font-bold text-text-muted uppercase">Room</th>
+              <th className="p-4 text-xs font-bold text-text-muted uppercase text-center">Strength</th>
+              <th className="p-4 text-xs font-bold text-text-muted uppercase">Teacher</th>
+              <th className="p-4 text-xs font-bold text-text-muted uppercase">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {sections.map(sec => (
+              <tr key={sec.id} className="hover:bg-bg-sidebar/10 transition-colors">
+                <td className="p-4 text-sm font-medium">{sec.name} ({sec.dept})</td>
+                <td className="p-4 text-sm text-text-muted">{sec.grade}</td>
+                <td className="p-4 text-sm text-text-muted">{sec.room} ({sec.wing})</td>
+                <td className="p-4 text-sm text-center">{sec.students} / {sec.capacity}</td>
+                <td className="p-4 text-sm text-text-muted">{sec.teacher}</td>
+                <td className="p-4">
+                  <div className="flex gap-3">
+                    <button className="text-xs text-accent font-bold hover:underline">Edit</button>
+                    <button className="text-xs text-text-muted font-bold hover:text-white">Delete</button>
+                  </div>
+                </td>
               </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {sections.map(sec => (
-                <tr key={sec.id} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-6 py-5 whitespace-nowrap text-sm font-bold text-white">{sec.name}</td>
-                  <td className="px-6 py-5 whitespace-nowrap text-sm text-text-muted font-bold">{sec.class}</td>
-                  <td className="px-6 py-5 whitespace-nowrap text-sm text-white/80 font-bold">{sec.room}</td>
-                  <td className="px-6 py-5 whitespace-nowrap text-sm text-white font-black">{sec.students}</td>
-                  <td className="px-6 py-5">
-                    <button className="text-accent text-xs font-black hover:underline uppercase tracking-widest">Edit Details</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

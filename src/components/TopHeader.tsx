@@ -1,4 +1,5 @@
 import { pages } from '../data/dashboardData';
+import { gooeyToast } from 'goey-toast';
 
 interface TopHeaderProps {
   activePage: string;
@@ -49,22 +50,31 @@ export default function TopHeader({ activePage, isDarkMode, onToggleTheme, user,
         )}
 
         <div className="flex items-center gap-3">
-          <div
+          <div 
             className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]"
-            onClick={onToggleTheme}
+            onClick={() => {
+              onToggleTheme();
+              gooeyToast.success(`Theme Changed`);
+            }}
             title="Toggle Theme"
           >
             <i className={`ph ${isDarkMode ? 'ph-moon' : 'ph-sun'} text-lg`} />
           </div>
           
-          <div className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]">
+          <div 
+            className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-white hover:border-[#555]"
+            onClick={() => gooeyToast.info('New Alert')}
+          >
             <i className="ph ph-bell text-lg" />
             <div className="absolute top-2.5 right-2.5 bg-danger w-2 h-2 rounded-full border-2 border-bg-main shadow-[0_0_8px_rgba(239,71,111,0.5)]" />
           </div>
 
           <div 
             className="bg-bg-card border border-border text-text-muted w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 relative hover:text-danger hover:border-danger/50"
-            onClick={onLogout}
+            onClick={() => {
+              onLogout?.();
+              gooeyToast.success('Session Ended');
+            }}
             title="Logout"
           >
             <i className="ph ph-sign-out text-lg" />

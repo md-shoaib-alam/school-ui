@@ -205,12 +205,13 @@ export default function Sidebar({ activePage, onNavigate, user, isMobileOpen, on
                             {item.subItems!.map((sub) => (
                               <li className="relative mb-0.5" key={sub.targetPage}>
                                 <a
-                                  className={`block relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-text-main hover:bg-bg-hover ${sub.targetPage === activePage
+                                  className={`flex items-center gap-2.5 relative py-2.5 px-3 no-underline text-[13.5px] rounded-[10px] transition-colors duration-200 cursor-pointer active:scale-[0.98] before:content-[''] before:absolute before:-left-[11px] before:-top-2 before:h-7 before:w-4 before:border-l before:border-b before:border-border before:rounded-bl-lg before:opacity-50 hover:text-text-main hover:bg-bg-hover ${sub.targetPage === activePage
                                     ? 'bg-bg-card text-text-main border border-border shadow-sm'
                                     : 'text-text-muted'
                                     }`}
                                   onClick={(e) => handleSubItemClick(sub, e)}
                                 >
+                                  {sub.icon && <i className={`ph ${sub.icon} text-base opacity-70`} />}
                                   <span className="relative z-[1]">{sub.label}</span>
                                 </a>
                               </li>

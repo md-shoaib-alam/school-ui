@@ -2,6 +2,7 @@ export interface SubMenuItem {
   label: string;
   targetPage: string;
   allowedRoles?: string[];
+  icon?: string;
 }
 
 export interface NavItem {
