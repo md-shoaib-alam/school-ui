@@ -16,7 +16,8 @@ import {
   Monitor,
   Smartphone,
   Tablet,
-  Laptop
+  Laptop,
+  Zap
 } from 'lucide-react';
 
 import AcademyClassicPreview from '../../components/previews/AcademyClassicPreview';
@@ -248,66 +249,195 @@ export const WebsiteTemplates: React.FC = () => {
              className="absolute inset-0 bg-black/95 animate-fade-in" 
              onClick={() => setPreviewingTemplate(null)} 
            />
-           <div className="bg-bg-sidebar w-screen h-screen shadow-2xl relative z-10 overflow-hidden flex animate-scale-up border-none">
-              {/* Main Preview Container (Now Left) */}
-              <div className="flex-1 flex flex-col h-full overflow-hidden bg-bg-sidebar">
-                 {/* Browser Bar (Centered) */}
-                 <div className="bg-bg-card border-b border-border p-3 flex items-center justify-center shrink-0">
-                    <div className="w-full max-w-2xl bg-bg-sidebar border border-border rounded-lg py-1.5 px-4 text-[10px] text-text-muted font-mono flex items-center gap-3">
-                       <div className="flex gap-1.5">
-                          <div className="w-2 h-2 rounded-full bg-danger/30" />
-                          <div className="w-2 h-2 rounded-full bg-warning/30" />
-                          <div className="w-2 h-2 rounded-full bg-success/30" />
-                       </div>
-                       <div className="h-3 w-[1px] bg-border mx-1" />
-                       <Globe size={10} /> https://{previewingTemplate.name.toLowerCase().replace(' ', '-')}.edu-portals.com/preview
-                    </div>
-                 </div>
-
-                 {/* Scalable Website Shell */}
-                 <div className="flex-1 overflow-auto p-4 md:p-8 flex justify-center items-start">
-                    <div 
-                      className="bg-white shadow-[0_0_50px_rgba(0,0,0,0.15)] transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-sm overflow-y-auto" 
-                      style={{ width: previewWidth, minHeight: '100%', maxHeight: '100%' }}
+           <div className="bg-bg-sidebar w-screen h-screen shadow-2xl relative z-10 overflow-hidden flex flex-col animate-scale-up border-none">
+              {/* Pro Top Toolbar */}
+              <div className="h-16 bg-bg-card border-b border-border px-6 flex items-center justify-between shrink-0 z-[7000]">
+                 <div className="flex items-center gap-4">
+                    <button 
+                      onClick={() => setPreviewingTemplate(null)} 
+                      className="group flex items-center gap-3 px-4 py-2 bg-bg-sidebar border border-border rounded-xl text-[10px] font-black uppercase tracking-[3px] text-text-muted hover:text-white hover:border-white/20 transition-all shadow-sm"
                     >
-                       {previewingTemplate.name === 'Academy Classic' && <AcademyClassicPreview device={previewDevice} />}
-                       {previewingTemplate.name === 'Modern Tech Hub' && <ModernTechHubPreview device={previewDevice} />}
+                       <ArrowRight size={16} className="rotate-180 group-hover:-translate-x-1 transition-transform" /> Back to Master
+                    </button>
+                    <div className="h-6 w-[1px] bg-border mx-2" />
+                    <div className="hidden lg:flex flex-col">
+                       <span className="text-[10px] font-black text-white uppercase tracking-widest">{previewingTemplate.name}</span>
+                       <span className="text-[8px] font-black text-accent uppercase tracking-widest leading-none">Live Simulation</span>
                     </div>
                  </div>
-              </div>
 
-              {/* Vertical Responsive Sidebar (Now Right) */}
-              <div className="w-16 bg-bg-card border-l border-border flex flex-col items-center py-6 gap-6 shrink-0 relative">
-                 <div className="flex flex-col gap-4 bg-bg-sidebar p-1.5 rounded-xl border border-border">
-                    {devices.map(device => (
-                       <button 
-                         key={device.id}
-                         title={device.label}
-                         onClick={() => {
-                            setPreviewWidth(device.width);
-                            setPreviewDevice(device.id);
-                         }}
-                         className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all shadow-sm ${previewDevice === device.id ? 'bg-accent text-white shadow-accent/20' : 'text-text-muted hover:bg-bg-card'}`}
-                       >
-                          {device.icon}
-                       </button>
-                    ))}
+                 {/* Centered URL Bar */}
+                 <div className="hidden md:flex flex-1 max-w-xl mx-12">
+                    <div className="w-full bg-bg-sidebar border border-border rounded-xl py-2 px-5 text-[10px] text-text-muted font-mono flex items-center gap-3 shadow-inner">
+                       <Globe size={12} className="opacity-50" />
+                       <span className="opacity-70 tracking-tight">https://{previewingTemplate.name.toLowerCase().replace(' ', '-')}.edu-portals.com/v4/preview</span>
+                    </div>
                  </div>
-                 
-                 <div className="mt-auto flex flex-col gap-4">
-                    <button onClick={() => setPreviewingTemplate(null)} className="w-10 h-10 flex items-center justify-center text-danger hover:bg-danger/10 rounded-lg transition-all">
-                       <ArrowRight size={20} className="rotate-0" />
+
+                 {/* Device Selection Dropdown */}
+                 <div className="relative group">
+                    <button className="flex items-center gap-3 px-5 py-2.5 bg-accent text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-[0_10px_20px_rgba(var(--accent-rgb),0.2)] hover:scale-[1.02] transition-all">
+                       {devices.find(d => d.id === previewDevice)?.icon}
+                       <span>View: {previewDevice}</span>
+                       <ArrowRight size={14} className="rotate-90 opacity-60" />
                     </button>
+                    
+                    {/* Dropdown Menu */}
+                    <div className="absolute top-full right-0 mt-3 w-56 bg-bg-card border border-border rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 p-2 z-[8000] backdrop-blur-xl">
+                       <div className="p-3 border-b border-white/5 mb-2">
+                          <h4 className="text-[9px] font-black text-text-muted uppercase tracking-[3px]">Select Viewport</h4>
+                       </div>
+                       {devices.map(device => (
+                          <button 
+                            key={device.id}
+                            onClick={() => {
+                               setPreviewWidth(device.width);
+                               setPreviewDevice(device.id);
+                            }}
+                            className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${previewDevice === device.id ? 'bg-bg-sidebar text-accent shadow-inner' : 'text-text-muted hover:bg-bg-sidebar hover:text-white'}`}
+                          >
+                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${previewDevice === device.id ? 'bg-accent/10 text-accent' : 'bg-bg-card text-text-muted'} transition-colors`}>
+                                {device.icon}
+                             </div>
+                             <div className="text-left">
+                                <div className="text-[10px] font-black uppercase tracking-widest">{device.label}</div>
+                                <div className="text-[8px] font-medium opacity-40">{device.width === '100%' ? 'Full Browser' : device.width}</div>
+                             </div>
+                          </button>
+                       ))}
+                    </div>
                  </div>
+              </div>              {/* Main Immersive Stage */}
+              <div className={`flex-1 overflow-auto bg-bg-sidebar flex justify-center items-center transition-all duration-500 pb-20 ${previewDevice === 'desktop' ? 'p-0' : 'p-12 md:p-20'}`}>
+                 
+                 {/* HP DEVICE FRAME SYSTEM */}
+                 {previewDevice === 'desktop' ? (
+                    <div className="w-full h-full animate-fade-in shadow-2xl">
+                       <AcademyClassicPreview device={previewDevice} />
+                    </div>
+                 ) : (
+                    <div className="relative group transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ width: previewWidth }}>
+                                           {/* MacBook Pro Premium Bezel */}
+                       <div className={`relative bg-[#020617] shadow-[0_100px_180px_rgba(0,0,0,0.9)] border-[#1e293b] ${previewDevice === 'mobile' ? 'rounded-[55px] border-[10px] w-[375px] h-[812px]' : previewDevice === 'tablet' ? 'rounded-[40px] border-[12px] w-[768px] h-[1024px]' : 'rounded-[32px] border-[8px] w-[1100px] h-[750px] border-b-[40px]'}`}>
+                          
+                          {/* Hardware Base Shadow/Lip (Laptop Only) */}
+                          {previewDevice === 'laptop' && (
+                             <div className="absolute -bottom-[40px] left-0 right-0 h-10 bg-gradient-to-b from-[#0f172a] to-black rounded-b-[32px] flex items-center justify-center">
+                                <div className="w-1/4 h-[2px] bg-white/10 rounded-full" />
+                             </div>
+                          )}
 
-                 {/* Rotated ID Text */}
-                 <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 pointer-events-none overflow-hidden h-40">
-                    <span className="text-[8px] font-black uppercase tracking-[5px] text-text-muted opacity-20 whitespace-nowrap -rotate-90 origin-center absolute top-1/2 left-1/2 -translate-x-1/2">
-                       Responsiveness v1.0
-                    </span>
-                 </div>
+                          {/* macOS Top System Menu Bar (Laptop Only) */}
+                          {previewDevice === 'laptop' && (
+                             <div className="bg-[#020617]/80 backdrop-blur-3xl px-12 py-1 flex items-center justify-between text-[8px] font-bold text-white/60 select-none z-[200]">
+                                <div className="flex gap-4 items-center">
+                                   <div className="w-3 h-3 bg-white/80 rounded-full flex items-center justify-center"><Globe size={8} /></div>
+                                   <span>File</span>
+                                   <span>Edit</span>
+                                   <span>View</span>
+                                   <span>Help</span>
+                                </div>
+                                <div className="flex gap-4 items-center">
+                                   <Zap size={8} />
+                                   <span>9:41 AM</span>
+                                </div>
+                             </div>
+                          )}
+
+                          {/* Top Status Bar (Mobile/Tablet) */}
+                          {(previewDevice === 'mobile' || previewDevice === 'tablet') && (
+                             <div className="absolute top-0 left-0 right-0 h-10 flex items-center justify-between pointer-events-none px-12 z-[100]">
+                                {previewDevice === 'mobile' ? (
+                                   <>
+                                      <span className="text-[11px] font-black text-white/90 underline decoration-accent/40 underline-offset-4">9:41</span>
+                                      <div className="flex gap-1.5 items-center">
+                                         <div className="w-4 h-2 bg-white/40 rounded-full" />
+                                         <div className="w-3 h-3 rounded-full bg-white/40" />
+                                      </div>
+                                   </>
+                                ) : (
+                                   <>
+                                      <span className="text-[11px] font-black text-white/90">Thursday, April 4 • 4:08 PM</span>
+                                      <div className="flex gap-4 items-center scale-75 opacity-60">
+                                         <Globe size={14} />
+                                         <div className="flex items-center gap-1">
+                                            <div className="w-4 h-2.5 bg-white rounded-sm" />
+                                            <div className="w-1 h-2 bg-white/50 rounded-full" />
+                                         </div>
+                                      </div>
+                                   </>
+                                )}
+                             </div>
+                          )}
+
+                          {/* Browser Toolbar (Safari UI) */}
+                          {(previewDevice === 'laptop' || previewDevice === 'tablet') && (
+                             <div className={`bg-[#1e293b]/40 backdrop-blur-3xl border-b border-white/5 p-3 px-10 flex items-center justify-between gap-8 pointer-events-none z-[120] ${previewDevice === 'laptop' ? 'h-14' : ''}`}>
+                                <div className="flex gap-5 opacity-40">
+                                   <div className="flex gap-2 mr-4">
+                                      <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                                      <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                                      <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                                   </div>
+                                   <ArrowRight size={16} className="rotate-180" />
+                                   <ArrowRight size={16} />
+                                </div>
+                                <div className="flex-1 max-w-2xl bg-black/60 border border-white/10 rounded-xl py-2 px-6 text-[10px] text-white/50 font-mono flex items-center justify-center gap-3 shadow-2xl">
+                                   <Globe size={12} className="opacity-40" />
+                                   <span className="opacity-40 tracking-wider">https://</span> school-branding-lab.edu
+                                </div>
+                                <div className="flex gap-5 opacity-40">
+                                   <Globe size={16} />
+                                   <ArrowRight size={16} className="rotate-90" />
+                                </div>
+                             </div>
+                          )}
+
+                          {/* Screen Notch (Modern MacBook Camera) */}
+                          {previewDevice === 'laptop' && (
+                             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-6 bg-[#020617] rounded-b-2xl z-[250] flex items-center justify-center">
+                                <div className="w-1.5 h-1.5 bg-white/10 rounded-full" />
+                             </div>
+                          )}
+
+                          {/* Content Area (NO GAPS) */}
+                          <div className={`absolute inset-x-0 bottom-0 bg-white overflow-hidden z-[50] ${previewDevice === 'mobile' ? 'top-10 rounded-b-[45px]' : previewDevice === 'tablet' ? 'top-[90px] rounded-b-[30px]' : previewDevice === 'laptop' ? 'top-[100px] rounded-b-[20px]' : 'inset-0'}`}>
+                             <div className="w-full h-full overflow-y-auto no-scrollbar scroll-smooth">
+                                {previewingTemplate.name === 'Academy Classic' && <AcademyClassicPreview device={previewDevice} />}
+                                {previewingTemplate.name === 'Modern Tech Hub' && <ModernTechHubPreview device={previewDevice} />}
+                                
+                                {previewDevice === 'mobile' && <div className="h-20" />}
+                             </div>
+                          </div>
+
+                          {/* Mobile Safari UI Overlay (Bottom) */}
+                          {previewDevice === 'mobile' && (
+                             <div className="absolute bottom-6 left-0 right-0 px-6 flex flex-col gap-3 pointer-events-none z-[120] animate-fade-in delay-500">
+                                <div className="bg-[#1e293b]/70 backdrop-blur-3xl border border-white/10 rounded-2xl p-2 px-5 flex items-center justify-between text-white/60 shadow-2xl">
+                                   <span className="text-[11px] font-black uppercase tracking-widest opacity-80">Aa</span>
+                                   <div className="flex items-center gap-2 text-[10px] font-mono opacity-50">
+                                      <Globe size={11} /> academy.edu
+                                   </div>
+                                   <ArrowRight size={14} className="opacity-80" />
+                                </div>
+                                <div className="flex justify-between px-10 opacity-30">
+                                   <ArrowRight size={18} className="rotate-180" />
+                                   <ArrowRight size={18} />
+                                   <Globe size={18} />
+                                   <div className="w-5 h-5 border-[1.5px] border-white rounded-md mt-0.5" />
+                                </div>
+                             </div>
+                          )}
+                       </div>
+                    </div>
+                 )}
               </div>
            </div>
+
+           <style>{`
+             .no-scrollbar::-webkit-scrollbar { display: none; }
+             .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+           `}</style>
         </div>
       )}
 
